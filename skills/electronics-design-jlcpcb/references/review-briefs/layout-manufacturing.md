@@ -75,6 +75,8 @@ H. JLCPCB's rules, measured on the exported files, with the margin: track and sp
    work and re-read the live minimum), silkscreen on pads, board size. A rule you cannot confirm is UNKNOWN
    and goes to the supplier-rules review. Labels, even when a visual review also runs: each designator nearer
    its own part than any other (SILK-21); pin legends checked against the netlist pin by pin.
+   Acute corners of the bare board and tracks drawn twice (DFM-80): run <SKILL>/scripts/corner_check.py on
+   your copy and look at each place it lists.
    Outline ink within 0.15 mm of the pads of a part of 0.5 mm pitch or finer is a finding (silkscreen.md).
 I. Paste, mask and vias: paste on every pad to be assembled and nowhere else; the maker's paste pattern on
    exposed pads; mask openings drawn with their clearance, ordered with no extra expansion (DFM-51), and webs

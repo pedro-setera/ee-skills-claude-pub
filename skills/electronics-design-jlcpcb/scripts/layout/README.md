@@ -10,7 +10,7 @@ on them. Run the checks on the saved board and look at the render after every bu
 | `place.py` | fixed parts, blocks around an anchor, a packer for the small parts with reserved areas, label room, a placement plot |
 | `copper.py` | hand-planned copper from a table: zones, tracks, vias, keep-out areas, stitching vias |
 | `route.py` | a grid router for the nets that are left (simple and medium boards only: see "Where the router stops") |
-| `repair.py` | closes what the router left open, ties ground islands, removes dangling vias and track ends; keeps a change only when the board is no worse |
+| `repair.py` | closes what the router left open, ties ground islands, removes dangling vias and track ends; keeps a change only when the board is no worse. It does not look at angles: run `corner_check.py` after the last copper change |
 | `fill.py` | zone fill in a process of its own, then a check of the saved file against a fresh fill |
 
 `board`, `place`, `copper` and `route` are libraries and need KiCad's Python: the project script calls

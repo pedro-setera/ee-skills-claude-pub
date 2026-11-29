@@ -248,6 +248,15 @@ def _silk_detail(ctx):
     return f"{len(js['findings'])} finding(s), {len(js['info']['unlabelled'])} part(s) without a label, {len(js['info']['waived'])} waived"
 
 
+def _corner_detail(ctx):
+    js = ctx.json("corner_check.json")
+    kinds: dict = {}
+    for r in js["fails"]:
+        kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    what = ", ".join(f"{n} {k}" for k, n in sorted(kinds.items())) or "none"
+    return f"{len(js['fails'])} to fix ({what}); {len(js['covered'])} filled by the pour; {len(js['listed'])} listed"
+
+
 def _body_detail(ctx):
     js = ctx.json("body_check.json")
     if js.get("outline_unknown"):
@@ -301,6 +310,8 @@ ROWS = [
     Row(100, "edge", "Copper to edge on the exported Gerbers (board and panel)", "`edge_check.py`", "out/edge_check.md", _edge_cmd,
         explicit="gerbers", detail=_edge_detail),
     Row(110, "necks", "Current worksheet and copper necks", "`neck_check.py`", "out/current_worksheet.md", ["neck_check.py"], explicit="board"),
+    Row(115, "corners", "Acute corners of the bare board at the tracks, doubled tracks (after the last copper change)",
+        "`corner_check.py`", "out/corner_check.md", ["corner_check.py"], explicit="board", detail=_corner_detail),
     Row(120, "ground", "Ground islands, webs between holes, stitching", "`zone_check.py`", "out/zone_check.md", ["zone_check.py"],
         explicit="board"),
     Row(121, "ratings", "Pins and ratings against the hand-typed datasheet tables", "`ratings_check.py`", "out/ratings_check.md",

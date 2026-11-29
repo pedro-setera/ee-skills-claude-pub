@@ -17,6 +17,7 @@ Result of the whole check suite on the saved and exported files, kept as `out/CH
 | <Silkscreen size and clearances> | <`silk_check.py`> | <PASS> | <`out/silk_check.md`> |
 | <Copper to edge on exported Gerbers> | <`edge_check.py`> | <min <0.4> mm, PASS> | <`out/edge_check.md`> |
 | <Current worksheet and copper necks> | <`neck_check.py`> | <PASS> | <`out/current_worksheet.md`> |
+| <Acute corners of the bare board at the tracks, doubled tracks (after the last copper change)> | <`corner_check.py`> | <PASS: 0 to fix> | <`out/corner_check.md`> |
 | <Ground islands and stitching> | <`zone_check.py`> | <PASS> | <`out/zone_check.md`> |
 | <Pins and ratings against the hand-typed datasheet tables; control inputs that can float> | <`ratings_check.py`> | <PASS, 0 pins without a rating, 0 inputs that can float> | <`out/ratings_check.md`> |
 | <Pin functions of every programmable part: the use table against the datasheet table> | <`pin_function_check.py`> | <PASS, every pin PASS or accepted with its reason; or NOT APPLICABLE: no programmable part> | <`out/pin_function_check.md`> |

@@ -74,7 +74,7 @@ Fabricator and assembler numbers change: take them from `references/jlcpcb/capab
 
 ## 9. Router artefacts
 
-- DFM-80 MUST find and remove after automatic routing: acute angles, slots narrower than the clearance, dog-legs, stubs, loops and dangling vias; set a minimum zone width. 45-degree corners are a convention, not a pass criterion. Why: acid traps, slivers and dangling vias hurt yield and noise, and DRC may pass them.
+- DFM-80 MUST find and remove after automatic routing, and again after the last copper change: acute corners of the bare board at the tracks (between two tracks under 90 degrees; where a track meets a pad or the pour under 45 degrees), tracks drawn twice or doubled back on themselves, slots narrower than the clearance, dog-legs, stubs, loops and dangling vias; set a minimum zone width. Measure the corners with `scripts/corner_check.py`, never by eye: a sub-millimetre wedge does not show on a whole-board picture. Right angles and 45-degree corners are harmless below RF and very fast edges and no etching problem with today's processes: they are counted, not failed, and a mitre instead of a right angle is a convention, not a pass criterion (RF lines: `rf.md`). Why: acid traps, slivers, doubled tracks and dangling vias hurt yield and noise, and DRC passes them.
 - DFM-81 MUST run DRC with schematic parity after every routing stage, not only at the end: no unconnected item but the nets not yet routed, 0 at the end. Why: a gap found late costs a re-route.
 
 ## 10. Test points

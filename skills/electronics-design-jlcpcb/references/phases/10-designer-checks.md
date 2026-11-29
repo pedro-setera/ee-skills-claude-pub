@@ -26,6 +26,7 @@ Prove with the designer's own check suite, run on the saved and exported files, 
    | Silkscreen | `scripts/silk_check.py` | text height and line; clearances measured on bounding boxes; each label nearest its own part; each name of a group text beside its own part; unlabelled parts listed |
    | Copper to edge | `scripts/edge_check.py` | measured on the exported Gerbers, board and panel, at or above the rule |
    | Currents and necks | `scripts/neck_check.py` | no neck under its current; the drop at each load within its budget |
+   | Corners | `scripts/corner_check.py` | run on the saved board after the last copper change: no acute corner of the bare board at a track (two tracks under 90 degrees, a track into a pad or the pour under 45), no track drawn twice or doubled back; corners filled by the pour of their own net and corners at via rings are listed, not failed |
    | Ground | `scripts/zone_check.py`, the cut test or net-tie check of phase 9 | no island without vias; the planned stitching count is there; the single point holds |
    | Pins and ratings | `scripts/ratings_check.py` | run again on the final netlist: every pin as the datasheet names it, inside its recommended range at the worst case; no pin without a rating |
    | Pin functions | `scripts/pin_function_check.py` | run again on the final netlist: every pin of every programmable part PASS, or accepted with its written reason; not applicable only when every chip's block says `programmable = false` |
@@ -56,7 +57,7 @@ Prove with the designer's own check suite, run on the saved and exported files, 
    | Tile of each connector | pin 1; the legend against the schematic, pin by pin; room for the mated plug and its latch |
    | Tile of each antenna, crystal and sensitive input | the keep-out clear on every layer; the matching network at the feed; no switching copper, clock or fast line under or beside it; parts in their zones (`references/pcb-rules/emc.md`) |
    | Silkscreen plot, each side, and each label cluster | every label beside its own part; two labels reading as one word; text on pads or vias; fields that should be hidden; the information block in open space |
-   | Copper plot, each layer | the plane in one piece; a clean band along the edge; necks; fingers and islands; switch-node size; acute angles, stubs and loops left by a router |
+   | Copper plot, each layer | the plane in one piece; a clean band along the edge; necks; fingers and islands; switch-node size; stubs and loops left by a router (acute corners are measured by `scripts/corner_check.py`: look at each place it lists) |
    | Assembly drawing | every reference readable inside its own part, the origin corner included; the drawing fits its page |
    | Panel render | rails on the right edges; bridges away from parts; no hand-fit part reaching into the next board; fiducials; no tooling holes of our own (DFM-20) |
    | Section views | the plug fully mated; flange and wall as drawn in phase 8 |

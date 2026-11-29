@@ -540,9 +540,9 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Check: Add the DRC rule "via hole at least its annular ring away from every SMD pad, any net", prove it on a board known to contain the defect, and reject vias in or touching any pad, except thermal vias inside an exposed thermal pad as the maker's drawing shows (DFM-40).
 
 ### Router artefacts and an open net
-- Happened: After routing, a narrow slot loop, an acute stub, a sharp V and hundreds of staircase segments remained, and a 3.3 V net was left unconnected to a pull-up pad.
+- Happened: After routing, a narrow slot loop, an acute stub, a sharp V and hundreds of staircase segments remained, and a 3.3 V net was left unconnected to a pull-up pad. On another board the project's rebuild script ran after the router and never cleaned anything: the final board passed DRC with parity, the fill and return-path checks and every review image with tracks drawn twice at different widths, acute corners and a pocket of bare board closed in by two supply tracks still on it.
 - Cost: acid traps and a missing connection caught only by parity.
-- Check: After every routing stage run DRC with schematic parity and no unconnected item but the nets not yet routed (zero at the end), and detect acute angles, slots, stubs and loops with the layout helpers' clean-up stage.
+- Check: After every routing stage run DRC with schematic parity and no unconnected item but the nets not yet routed (zero at the end). After the last copper change run `scripts/corner_check.py` (acute corners of the bare board, tracks drawn twice, fold-backs; the clean-up stage of the layout helpers does not look at angles) and look for slots, stubs and loops on the copper plots; a project's rebuild script ends with the rule check and this check.
 
 ### Silkscreen measured the lenient way
 - Happened: The designer measured silk-to-via on the strokes and passed, while the reviewer measured text bounding boxes and found text almost touching via copper; library silk lines of 0.12 mm were below the fab minimum, and LCSC and part-number fields printed on the top silk.
