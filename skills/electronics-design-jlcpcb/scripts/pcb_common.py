@@ -567,6 +567,37 @@ def _model_path(name: str, origin: str, kc) -> str | None:
     return None
 
 
+def _silk_board_labels(board) -> dict:
+    """{side: references} that a board text on that side's silkscreen labels, by the rule of silk_check.py: a text
+    whose first word is a reference labels that part ("TP1" over "VBUS"); a group text (first word a reference, two
+    or more references in it, "C1 C2") labels every part it names."""
+    pcbnew = _pcbnew()
+    refs = {fp.GetReference() for fp in board.GetFootprints()}
+    out = {"top": set(), "bottom": set()}
+    for t in board.GetDrawings():
+        if t.GetClass() != "PCB_TEXT" or t.GetLayer() not in (pcbnew.F_SilkS, pcbnew.B_SilkS):
+            continue
+        toks = [w for w in re.split(r"[\s,;]+", t.GetShownText(False)) if w]
+        if not toks or toks[0] not in refs:
+            continue
+        members = [w for w in toks if w in refs]
+        out["top" if t.GetLayer() == pcbnew.F_SilkS else "bottom"].update(members if len(members) >= 2 else toks[:1])
+    return out
+
+
+def _ref_on_silk(fp, ref, silk_layer, named: set) -> bool:
+    """True when the part's name is printed on the silkscreen of its own side: its reference field, a footprint
+    text that shows the reference, or a board text (see _silk_board_labels). The same rule as silk_check.py."""
+    name = fp.GetReference()
+    if ref.IsVisible() and ref.GetLayer() == silk_layer:
+        return True
+    for g in fp.GraphicalItems():
+        if g.GetClass() == "PCB_TEXT" and g.GetLayer() == silk_layer and g.IsVisible() and \
+                g.GetShownText(False).strip() == name:
+            return True
+    return name in named
+
+
 def dump_board(board, origin: str) -> dict:
     """The plain-data picture of a loaded board. origin: the folder of the ORIGINAL board file (for ${KIPRJMOD})."""
     pcbnew = _pcbnew()
@@ -591,6 +622,7 @@ def dump_board(board, origin: str) -> dict:
          "footprints": [], "vias": [], "holes": []}
     attr_name = {pcbnew.PAD_ATTRIB_PTH: "pth", pcbnew.PAD_ATTRIB_SMD: "smd", pcbnew.PAD_ATTRIB_NPTH: "npth",
                  pcbnew.PAD_ATTRIB_CONN: "conn"}
+    named = _silk_board_labels(board)
     for fp in board.GetFootprints():
         side = fp_side(fp)
         lay = side_layers(side)
@@ -626,7 +658,7 @@ def dump_board(board, origin: str) -> dict:
             "body": list(fp_body_box(fp)) if fp_body_box(fp) else None,
             "courtyard": cpoly, "courtyard_box": list(cbox) if cbox else None,
             "box": list(fp_part_box(fp) or (mm(pos.x), mm(pos.y), mm(pos.x), mm(pos.y))),
-            "ref_on_silk": bool(ref.IsVisible() and ref.GetLayer() == lay["silk"]),
+            "ref_on_silk": _ref_on_silk(fp, ref, lay["silk"], named[side]),
             "pads": pads, "models": models})
     for t in board.GetTracks():
         if t.GetClass() == "PCB_VIA":

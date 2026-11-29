@@ -25,7 +25,11 @@ What it makes (in <out>/review/)
       index.json                             the same as data, with the list of the images this run wrote. The next
                                              run deletes exactly those images first and nothing else: images that
                                              other scripts put into the review folder stay
-      designators.csv                        reference, side, x, y, value (then rotation, footprint, dnp, tile)
+      designators.csv                        reference, side, x, y, value (then rotation, footprint, dnp, tile,
+                                             label_on_silkscreen: yes when the part's name is printed on the
+                                             silkscreen of its own side as silk_check.py counts it: its reference
+                                             field, a footprint text, a board text that starts with the name, or a
+                                             group text naming it)
     From production files alone (--gerbers <folder>, no board): every Gerber layer and the drill files drawn to
     PNG (copper, mask, silkscreen and outline in different colours), one image per layer, one stacked view per
     side, and the same grid of zoom tiles. What cannot be drawn exactly is said in index.md, never drawn wrong.
