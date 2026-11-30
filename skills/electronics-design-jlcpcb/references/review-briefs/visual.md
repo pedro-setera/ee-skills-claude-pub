@@ -65,7 +65,7 @@ G. Connector legends against the schematic, pin by pin: name, order, pin 1, volt
    inputs. A legend shifted by one pin is a blocker.
 H. Test points: one text each, reference over net name, and the net name agrees with the schematic.
 I. The information block: complete as in SILK_ID_BLOCK.md (company, model, revision, date), in open space,
-   readable, on no via or pad; the order-number mark where planned; no person's name anywhere.
+   readable, on no via or pad; no order-number text ("JLCJLCJLCJLC": that service ended in May 2026); no person's name anywhere.
 J. Holes: in each hole tile, nothing inside the keep-out or above it: no body, plug, cable exit, text or
    copper that should not be there.
 K. Connectors with their plugs: room for the plug and its latch; the cable leaves into free space.

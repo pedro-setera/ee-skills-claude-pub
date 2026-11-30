@@ -99,7 +99,8 @@
   (condition "A.Type == 'Pad' && A.isPlated()")
   (constraint annular_width (min 0.2mm)))
 
-# SET: drilled wall to drilled wall
+# SET: drilled wall to drilled wall. JLCPCB, read 2026-11: vias 0.2 mm, plated pad holes 0.45 mm;
+# 0.5 mm keeps a margin above both.
 (rule "JLCPCB: hole to hole"
   (severity error)
   (constraint hole_to_hole (min 0.5mm)))

@@ -25,6 +25,7 @@ Source tags used below:
 - **[ORD2]** the order-form notes of a 2-layer board ordered as a customer panel, written 2026-11 with the line "check the option names on the day".
 - **[FAB]** the 4-layer board's fab notes and ordering checklist, 2026-11.
 - **[REV]** independent layout reviews of those two boards, 2026-11.
+- **[LIVE]** JLCPCB's live pages, read 2026-11 by a supplier-rules review: the Rigid PCB Capabilities page and help articles, each named where it is used, with the date the page shows.
 
 How to use it:
 - Set the KiCad rule file from section 2 with margin above every minimum. The boards on record used 0.15 / 0.15 mm track and space where 0.09 / 0.09 mm was allowed, and kept copper 0.25 to 0.30 mm from the edge where 0.2 mm was allowed. Margin costs nothing on a sample board and removes a class of engineering questions.
@@ -37,17 +38,20 @@ How to use it:
 |---|---|---|
 | Track width / spacing, 4 layers | >= 0.09 / 0.09 mm | [CAP] |
 | Track width / spacing, 2 layers | not recorded | read the live page |
-| Inner plane clearance, 4 layers | >= 0.2 mm | [CAP] |
+| Inner layers, measured from the hole: via hole to copper / plated (pad) hole to copper | >= 0.20 / 0.30 mm | [LIVE] |
 | Via drill / via pad diameter, multilayer | >= 0.15 / 0.25 mm | [CAP] |
 | Via drill / pad at no extra cost | 0.3 / 0.6 mm | [CAP] |
-| Annular ring | not stated as its own figure; the via minimum implies 0.05 mm | derived; read the live page |
+| Annular ring of a plated hole, multilayer, 1 oz | recommended >= 0.20 mm, absolute minimum 0.15 mm; for vias the via minimum implies 0.05 mm | [LIVE]; vias derived |
 | Minimum hole-wall plating | not recorded; read the live page; until then UNKNOWN in the worksheet, with a stated conservative assumption | - |
-| Hole to hole | >= 0.5 mm | [CAP] |
+| Hole to hole, wall to wall | vias >= 0.20 mm; plated pad holes >= 0.45 mm (the 2026-11-07 notes said 0.5 mm) | [LIVE] |
+| Via hole / plated hole / non-plated hole to a track | >= 0.20 / 0.28 (0.35 recommended) / 0.20 mm | [LIVE] |
 | Copper to board edge | >= 0.2 mm; 0.3 mm recommended | [CAP] |
+| Copper to a V-cut edge | >= 0.40 mm | [LIVE] |
 | Plated hole (PTH) drill | >= 0.3 mm | [CAP] |
 | Plated slot width | >= 0.5 mm | [CAP] |
 | Non-plated hole (NPTH) | >= 0.5 mm | [CAP] |
 | Solder-mask web between pads | >= 0.1 mm | [CAP] |
+| Solder-mask opening to a neighbouring track or via | >= 0.09 mm; openings 1:1 with the pads are accepted (laser imaging since June 2025) | [LIVE] |
 | Silkscreen text height | >= 1.0 mm | [CAP] |
 | Silkscreen line width (and text stroke) | 0.15 mm was the minimum recorded in 2026-11; use 0.16 mm or more for new work and re-read the live minimum | [CAP] |
 | Outline tolerance | +/-0.2 mm, "regular" | [ORD2] |
@@ -66,6 +70,7 @@ Notes on the table:
 - **2 layers [ORD2]:** "tented" was planned and chosen.
 - **Via in pad [FAB]:** epoxy-filled and capped via-in-pad (POFV) was recorded as free from 6 layers up and a paid option on 4 layers. Both boards avoided via-in-pad: a thermal bar took its vias at its end, and a DRC rule kept every via hole an annular ring away from any SMD pad. The one exception is thermal vias inside an exposed thermal pad as the maker's drawing shows (`../pcb-rules/dfm-dft.md` DFM-40).
 - **Why it matters:** an open via beside a pad can wick solder away from the joint. The 4-layer board asked for "solder mask as per Gerber, no extra expansion" so that vias laid tangent to their pads stayed covered (section 6).
+- **Plugged vias [LIVE; via-covering article, updated 2026-11-10]:** a plugged via has no mask opening on either side, is at most 0.5 mm, and keeps at least 0.35 mm from every other mask opening (a pad); closer to a through-hole pad it cannot be plugged. With a Gerber upload, name the via size to plug in the remark (or mark the vias in an "sk" layer), or the engineer asks; a plugging rule by size also catches holes of that size inside an exposed pad, so name those as not plugged.
 - Write the via-covering choice in the ordering checklist as "as the order form offers it for this layer count on the day (tented or plugged); never untented by accident", and read the offered options at the order.
 
 ## 4. Standard stacks, copper weights and impedance control
@@ -96,7 +101,7 @@ The 4-layer board used JLCPCB's published stack **JLC04161H-7628**, 1.6 mm [FAB,
 
 ## 6. Solder mask and silkscreen
 
-- **Mask "as per Gerber, no extra expansion" [FAB]:** the 4-layer board's Gerbers had mask openings equal to the pads (pad-to-mask clearance 0), and the order told JLCPCB not to grow them, so the tented vias beside pads stayed covered and the 0.12 mm mask webs between 0.5 mm-pitch pads survived. Openings equal to the pads let the mask's registration error (about +/-0.05 mm) cover pad edges: draw the openings with the needed clearance (typically 0.05 mm per side, or solder-mask-defined where the maker says), then order no extra expansion (`../pcb-rules/dfm-dft.md` DFM-51). The exact form field for this: not recorded; it went into the order notes.
+- **Mask openings [LIVE, 2026-11]:** JLCPCB accepts openings drawn 1:1 with the pads (its laser imaging, since June 2025, registers them) and asks at least 0.09 mm between an opening and a neighbouring track or via; a thinner mask sliver does not hold and leaves that copper bare beside the pad. The 4-layer board on record [FAB] drew 1:1 openings and ordered the mask "as per Gerber, no extra expansion", so the tented vias beside pads stayed covered and the 0.12 mm webs between 0.5 mm-pitch pads survived. Keep ordering no extra expansion, and measure the 0.09 mm from each opening to the copper around it on the exported mask layer (`../pcb-rules/dfm-dft.md` DFM-51). The exact form field: not recorded; it went into the order notes.
 - **Mask web:** >= 0.1 mm [CAP], for the green mask and 1 oz outer copper of that board. The page gives a larger minimum for some colours (black and white) and for heavier copper: read the value for the chosen colour and copper before the pads of a fine-pitch part are fixed (`../pcb-rules/dfm-dft.md` DFM-50). Where a maker recommends non-solder-mask-defined pads on a part, keep that and check the web still meets the minimum.
 - **Colours:** both boards were green mask with white silk [FAB, ORD2]. Which colours are offered, and whether a colour other than green changes lead time, price or assembly options: not recorded. Ask the user at board definition whether a non-green mask is wanted, with the suggestion "green" and the reason "green is the standard colour and the one proven on real orders; another colour can change price, lead time or assembly options: read the live page before suggesting it".
 - **Silkscreen:** every text >= 1.0 mm high; 0.15 mm was the minimum stroke and line recorded in 2026-11; use 0.16 mm or more for new work and re-read the live minimum [CAP]. Silk-to-pad and silk-to-via distances are in `../pcb-rules/silkscreen.md`.
@@ -110,11 +115,9 @@ The 4-layer board used JLCPCB's published stack **JLC04161H-7628**, 1.6 mm [FAB,
 
 ## 8. Order-number mark
 
-The form has a field for the order-number mark ("Mark on PCB" in the 2-layer notes). Options recorded:
-- **"Specify position"** [FAB, ORD4]: draw the text "JLCJLCJLCJLC" on a silkscreen layer where the number may go. The 4-layer board put it on the bottom silkscreen inside its information block.
-- **"Remove Mark"** [ORD2]: chosen for the small 2-layer board, which had no room.
-- Any fee for "Remove Mark", and where the number goes if neither is chosen: not recorded.
-- Reserve the mark's place in the silkscreen plan at board definition; it is a text like any other and must not touch pads or vias.
+- **Ended in May 2026 [LIVE; "How to mark on PCB", updated 2026-05-22]:** JLCPCB no longer prints an order number, and its page asks not to put "JLCJLCJLCJLC" on the silkscreen. No mark is added by default. Draw no such text; a board that still carries it draws a question at the engineering check.
+- **Traceability, optional:** a 2D barcode (serial number) can be ordered: barcode only, number only, or both. Only when the user wants it: reserve its area in the silkscreen plan like the information block, clear of pads and vias.
+- **History:** the boards on record used "Specify position" with that text in the information block [FAB, ORD4] and "Remove Mark" on a small board [ORD2]. Do not repeat either.
 
 ## 9. Other PCB form fields seen
 

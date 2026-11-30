@@ -40,7 +40,7 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 1. Upload the Gerber zip.**
 - Set: the zip from the upload folder, through the Gerber upload button ("Add gerber file" in 2026-11). Only the zip was accepted [ORD4].
-- Contents: the Gerbers, the two Excellon drill files (plated and non-plated) and their Gerber drill maps, all put there by `scripts/fab_package.py` on purpose. JLCPCB's file-preparation page lists the drill map among the layers it recommends; its KiCad 9 page names the Gerbers and the two drill files and says nothing against maps (both read 2026-11-30); [ORD4] was uploaded with the maps and read the right layer count. Keep them in; a reviewer who fears a map read as a layer checks the detected layers instead (next line).
+- Contents: the Gerbers, the two Excellon drill files (plated and non-plated) and their Gerber drill maps, all put there by `scripts/fab_package.py` on purpose. JLCPCB's file-preparation page lists the drill map among the layers it recommends; its KiCad 9 page names the Gerbers and the two drill files and says nothing against maps (both read 2026-11); [ORD4] was uploaded with the maps and read the right layer count. Keep them in; a reviewer who fears a map read as a layer checks the detected layers instead (next line).
 - Read back: the layer count and board size JLCPCB detected. [ORD4] showed the right layer count and the board size to 0.01 mm. Compare both with the fab notes to 0.1 mm.
 - Pitfall: if the detected size or layer count differs, stop. A missing inner layer or a wrong outline shows here first.
 
@@ -52,18 +52,18 @@ Click options by their page element, never by screen coordinates. After each gro
 - Set: thickness, outer copper, the published stack (for example JLC04161H-7628 on 4 layers) and the layer order from the fab notes. Impedance control only if the design planned it (`capabilities.md` section 4).
 
 **Step 4. Finish, mask, silk, vias.**
-- Set: ENIG or lead-free HASL (`capabilities.md` section 5); mask and silk colour; via covering as the order form offers it for this layer count on the day (tented or plugged), never untented by accident.
+- Set: ENIG or lead-free HASL (`capabilities.md` section 5); mask and silk colour; via covering as the order form offers it for this layer count on the day (tented or plugged), never untented by accident; with plugged vias, the remark names the via size to plug (`capabilities.md` section 3).
 - Pitfall [ORD4]: "tented" was not offered on 4 layers; "plugged" was free. A coordinate click picked "Untented" by mistake; clicking the element fixed it.
 
 **Step 5. Remaining PCB fields.**
-- Set: "Mark on PCB" ("specify position" or "Remove Mark"), outline tolerance, castellated holes, edge plating, gold fingers (all "No" unless designed).
+- Set: "Mark on PCB": no mark (the default; JLCPCB ended its order-number mark in May 2026, so the files carry no "JLCJLCJLCJLC": `capabilities.md` section 8), or a 2D barcode only if the user wants traceability; outline tolerance, castellated holes, edge plating, gold fingers (all "No" unless designed).
 
 **Step 6. Read every tick box on the page.**
 - Read back: every checkbox and radio button, including those you did not touch.
 - Pitfall [ORD4]: the assembly terms box was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
 
 **Step 7. Assembly options.**
-- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Confirm parts placement: Yes" (`assembly.md`).
+- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 50 boards, Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4); "Confirm parts placement: Yes" (`assembly.md`).
 - Read back: the class the order landed in (Economic or Standard) and the assembled quantity.
 
 **Step 8. Upload the BOM and the placement file.**

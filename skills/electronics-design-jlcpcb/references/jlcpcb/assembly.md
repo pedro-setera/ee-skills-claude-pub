@@ -19,6 +19,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 12. Fees and the cost model of a sample batch
 13. Not recorded here
 14. Process limits of a part: what to read on the day
+15. Stencil for assembly orders
 
 ## 1. Sources
 
@@ -29,11 +30,16 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[EST]** the cost estimate for 5 assembled samples, 2026-11, built from live part prices and the published fees.
 - **[ENG]** the assembler's engineering e-mails, 2026-11.
 - **[REV]** independent layout and electrical reviews of the two boards, 2026-11.
+- **[LIVE]** JLCPCB's live pages, read 2026-11 by a supplier-rules review: the PCB Assembly Capabilities page; the help articles on panelization (updated 2026-11-10), edge rails and fiducials (2026-09-09), the assembly price (2026-10-22) and the stencil data of SMT orders; the assembly FAQ; the assembly terms, sections 5.5 and 5.14.
 
 ## 2. Economic or standard assembly
 
 - Both boards were ordered as **Economic** assembly, top side only [ORD4, ORD2].
-- Economic was recorded as one-sided [CAP]. Whether two-sided assembly forces Standard, and every other trigger (part types, board size, panel size, fine pitch): not recorded; read the live page.
+- **The two classes [LIVE]:**
+  - **Economic:** one side; 2, 4 or 6 layers, 0.8 to 1.6 mm, standard stacks only; a single board from 10 x 10 to 470 x 500 mm; **2 to 50 boards**; edge rails and fiducials not necessary; smallest package 0402, finest IC pitch 0.4 mm; no V-cut (a panel uses mouse bites); reflow 255 C, not adjustable.
+  - **Standard:** a single board from **70 x 70** to 460 x 500 mm (a panel from 70 x 70 to 250 x 250 mm); **edge rails and fiducials necessary**; V-cut allowed; reflow 240 C.
+  - Above 50 boards JLCPCB highly recommends its own panel. A run of more than 50 boards is therefore Standard, and a board under 70 mm on a side then needs a panel (JLCPCB's or the customer's) that reaches 70 x 70 mm with rails. Settle the panel of every planned run at board definition (phase 8, step 12), not at the order: a batch of more than 50 small boards could not be ordered as planned.
+  - Whether two-sided assembly or a part type forces Standard: read the live page.
 - **Through-hole parts and the class:** an estimate warned that several through-hole connectors might move the order to Standard, with higher fees [EST]. On the day, the 4-layer order with those connectors on the top side went through as Economic, with JLCPCB soldering the through-hole parts [ORD4]. The estimate had priced that as a through-hole labour line plus per-joint fees; the price lines of the real order were not recorded. Estimate both price paths before deciding; confirm on the form which class the order lands in.
 
 ## 3. Which side, and assembling only some of the boards
@@ -52,6 +58,7 @@ Rails asked of JLCPCB on a single board [ORD4]:
 - Parts sat close to the long edges and a connector overhung one short edge, so the plan was 5 mm rails on the two long sides only, the overhanging edge free.
 - The sides were stated in the order remark (whether the form had a field for them was not recorded). The engineer then e-mailed to ask whether the remark should be followed or ignored, and the reply had to restate the rail sides [ENG].
 - A customer panel with its own rails (section 6) removes that question.
+- **Form field [LIVE, assembly terms 5.5]:** "Edge Rail/Fiducials: Added by Customer / Added by JLCPCB". No field chooses the sides: name them in one remark line that also says why ("5 mm rails on the two short edges only; the long edges are final edges with parts near them"). Rails arrive attached by default; removing them is a paid post-processing option [LIVE, rail article]. Where rails are needed and missing, or a board is under 70 mm, JLCPCB chooses a production method itself, mouse bites for instance [LIVE, assembly terms 5.14].
 
 ## 5. Tooling holes
 
@@ -75,7 +82,7 @@ Used when a board is too small, or its parts too close to the edges, for the ass
 
 ## 7. Component-to-edge distance and overhanging parts
 
-- **Assembly terms (help article 61), read 2026-11:** component bodies at least 2.5 mm from the edge the line holds. The 2-layer board had parts 0.4 mm from its edges, so it became a customer panel with rails; on the panel the parts sat well beyond that from the rails' outer edges [PAGES, REV].
+- **Assembly terms (help article 61), read twice in 2026-11 [LIVE]:** component bodies at least 2.5 mm from the edge the line holds. The 2-layer board had parts 0.4 mm from its edges, so it became a customer panel with rails; on the panel the parts sat well beyond that from the rails' outer edges [PAGES, REV].
 - **Capability notes [CAP], 2026-11:** "parts within 3 to 5 mm of an edge need rails". This is a wider band than the 2.5 mm in the terms; the records do not reconcile them. Use the larger figure, or add rails.
 - **Parts past the board edge** need JLCPCB's agreement [CAP]. A panel-type connector on the 4-layer board overhung the routed edge: declare it in the remark as intended, and keep rails off that edge.
 
@@ -113,6 +120,8 @@ Fee structure as recorded for Economic assembly [EST, 2026-11]; the amounts are 
 - **Extended-part fee:** once per order for each extended part type (about USD 3 each). Basic parts carry none (`parts-library.md`).
 - **Joints:** a fee per SMD joint (a fraction of a cent) and per through-hole joint (about 1.5 cents), plus a through-hole labour line.
 - **Special-component fee:** seen as a warning at the BOM step for one connector, a few cents per piece [ORD4]. It was a fee, not a missing part.
+- **X-ray [LIVE; assembly price page, 2026-10-22; assembly FAQ]:** applied automatically to QFN, LGA, BGA and other leadless parts, charged per part placed and falling with quantity (about USD 1.64 per part up to 10 parts, about USD 0.25 at 501 to 1,000). Count the leadless parts of the BOM times the assembled boards and put the line in the estimate.
+- **Standard class [LIVE, same page]:** setup about USD 25.6 (Economic about USD 8.2), stencil about USD 8.2, feeder loading about USD 1.5 per part line, fixtures about USD 41 for 100 to 199 boards, plus packing.
 - **Parts:** at the price step reached by the order quantity, attrition and minimums included.
 - Then PCB, shipping and import VAT.
 
@@ -135,9 +144,9 @@ The cost model, from the 5-sample estimate:
 
 - The full list of what forces Standard assembly; two-sided assembly rules and prices.
 - Current setup, stencil, joint and extended-part fees; whether preferred parts pay the extended-part fee.
-- Minimum and maximum board or panel size for the assembly line; maximum part height.
+- Maximum part height (board and panel sizes: section 2).
 - Whether JLCPCB returns or keeps leftover parts; options for consigned (customer-supplied) parts.
-- Depanelling service and its price; conformal coating; X-ray or test options.
+- Depanelling service and its price; conformal coating; test options (X-ray: section 12).
 
 ## 14. Process limits of a part: what to read on the day
 
@@ -147,4 +156,10 @@ Phase 3 (step 6b) notes, for the parts where it matters, what process each part 
 - Reflow passes: whether a two-sided board sends the first side through the oven again, against each part's allowed number of cycles.
 - Parts that do not stand reflow heat (some connectors, batteries, modules, displays): whether the assembler places them, or they are fitted by hand.
 - Cleaning: whether boards are washed, and with what, against parts that must stay dry or clean (an open sensor, a buzzer, an unsealed switch).
-- Hidden joints (pads under the body, leadless and ball-grid packages): how they are inspected and reworked, and whether X-ray inspection is offered, at what price, and ordered. It is never assumed included.
+- Hidden joints (pads under the body, leadless and ball-grid packages): how they are inspected and reworked. JLCPCB X-rays leadless parts automatically at its published fee (section 12) [LIVE]; for another assembler, whether X-ray is offered, at what price, and ordered. Never assume it is included.
+
+## 15. Stencil for assembly orders
+
+- JLCPCB makes the stencil of an assembly order from its own aperture rules, not from the paste layer of the Gerbers [LIVE, stencil data of SMT orders]. A paste layer drawn with care (segmented apertures under a thermal pad, less paste on one part) does not reach the stencil unless the order remark asks for that aperture; ask only where the maker's land pattern requires it.
+- The stencil thickness of assembly orders is not published (stand-alone stencils: 0.10 to 0.20 mm). A remark asking for a thickness is a request the engineer may query, and it changes the paste on every part.
+- Judge hidden joints on the X-ray report of the first boards (section 12).

@@ -94,7 +94,7 @@ Try, in this order:
 ## 10. Information block and order-number mark
 
 - SILK-90 MUST place an information block in a large open area, via-free and track-free: board name, revision, date code, the company name the user gives (never a personal name unless the user asks), short safety or back-feed notes, and the order-number mark if used. Rotate it to fit, keep it readable and centred in its area, clear of connector labels; the bottom side is fine. Why: the block identifies the board for service and for the next revision.
-- SILK-91 MUST decide how the fabricator's order number is handled. JLCPCB prints one on the board unless the order says otherwise; the current options (a marked position on the silkscreen, or removal) and their names and fees are in `references/jlcpcb/capabilities.md`. Reserve open space for it if a marked position is chosen. Why: otherwise the number lands wherever the fabricator finds room, perhaps across a label.
+- SILK-91 MUST put no order-number text on a board for JLCPCB: its order-number mark ended in May 2026, its page asks not to add "JLCJLCJLCJLC", and no mark is printed by default (`references/jlcpcb/capabilities.md` section 8). Reserve open space only if the user orders a 2D barcode or serial number for traceability. For another fabricator, read its marking options on the day. Why: a text the fabricator no longer uses draws a question at its engineering check, and an unplanned mark can land across a label.
 
 ## What to verify, and how
 

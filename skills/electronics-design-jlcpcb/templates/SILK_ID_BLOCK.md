@@ -11,7 +11,7 @@ Rules for all silk text: at least 1.0 mm high; line: 0.15 mm was the published m
 | Device model | <name and code> | <identifies the board in a box of boards> | |
 | Revision | <Rev A> | <matches PROJECT_STATE and the order> | |
 | Date code | <2026-11 or YYWW> | <traces the batch> | |
-| Order-number mark | <the supplier's mark, placed where it asks> | <keeps the supplier from printing a number on a real mark> | |
+| Traceability mark (optional) | <a 2D barcode or serial number if ordered; never an order-number text such as JLCJLCJLCJLC, ended in May 2026> | <traces each board> | |
 | Connector names | <J1 PWR, J2 SENSOR> | <so the cable goes on the right header> | |
 | Pin names | <1 V, 2 SDA, 3 SCL, 4 G> | <wrong pin order burns parts> | |
 | Polarity | <+ at C1, band at D1, dot at pin 1 of U1> | <assembly and inspection> | |
@@ -24,7 +24,7 @@ Reference designators: shown for <every part | important parts only>. Parts with
 | Item | Where | Check |
 |---|---|---|
 | Info block | <open area on the top, lower left, 20 x 8 mm free of parts and vias> | <image crop> |
-| Order-number mark | <bottom side, flat area, clear of text> | <image crop> |
+| Traceability mark, if ordered | <bottom side, flat area, clear of text> | <image crop> |
 | Pin legends | <beside each connector, outside the plug footprint> | <crop against schematic> |
 | Polarity and pin-1 marks | <visible with the part fitted, which in practice means outside the body outline> | <3D view> |
 | Test point names | <next to the point, or listed on the assembly drawing> | <crop> |

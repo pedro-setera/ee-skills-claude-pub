@@ -21,12 +21,15 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 - [ ] Edge rails or panel as decided (<5 mm rails on the long sides, or none>) | seen: <> | proof: <>
 - [ ] Tooling holes: "Added by JLCPCB", and the files carry none (<or: "Added by Customer", the panel carries JLCPCB's own kind of hole at the user's wish>) | seen: <> | proof: <>
 - [ ] Overhangs or special edges stated in the remark: <none | part and amount> | seen: <> | proof: <>
-- [ ] Order-number mark placed where the silkscreen shows it | seen: <> | proof: <>
+- [ ] No order-number text on the silkscreen; "Mark on PCB": no mark, or a 2D barcode if the user wants one | seen: <> | proof: <>
+- [ ] Edge Rail/Fiducials: <Added by JLCPCB | Added by Customer | none>; rail sides in the remark | seen: <> | proof: <>
+- [ ] Plugged vias: the via size to plug named in the remark (none closer than 0.35 mm to a pad opening) | seen: <> | proof: <>
 - [ ] No default box left ticked that we did not choose (read every one) | seen: <> | proof: <>
 
 ## 2. Assembly options
 - [ ] Side(s): <top only> | seen: <> | proof: <>
-- [ ] Standard or economic assembly: <as decided, with the reason> | seen: <> | proof: <>
+- [ ] Standard or economic assembly: <as decided, with the reason; Economic 2 to 50 boards, Standard from 70 x 70 mm with rails> | seen: <> | proof: <>
+- [ ] X-ray fee of the leadless parts counted in the estimate: <n parts x boards, x> | seen: <> | proof: <>
 - [ ] Parts left unplaced (DNP, hand-fit): <list>; not in BOM or placement file | seen: <> | proof: <>
 - [ ] Every BOM line selected and matched to its LCSC number; each warning's exact reason read: <list> | seen: <> | proof: <>
 - [ ] Extended-part count and fee as expected: <n lines, x> | seen: <> | proof: <>

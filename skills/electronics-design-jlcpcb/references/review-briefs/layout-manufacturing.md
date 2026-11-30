@@ -80,7 +80,8 @@ H. JLCPCB's rules, measured on the exported files, with the margin: track and sp
    (<SKILL>/references/jlcpcb/order-flow.md, step 1): not a finding.
    Outline ink within 0.15 mm of the pads of a part of 0.5 mm pitch or finer is a finding (silkscreen.md).
 I. Paste, mask and vias: paste on every pad to be assembled and nowhere else; the maker's paste pattern on
-   exposed pads; mask openings drawn with their clearance, ordered with no extra expansion (DFM-51), and webs
+   exposed pads; mask openings 1:1 or with their clearance and at least 0.09 mm from neighbouring copper, ordered
+   with no extra expansion (DFM-51), and webs
    between fine-pitch pads; covered vias beside pads stay covered. No via in an SMD pad, except thermal vias
    inside an exposed thermal pad as the maker's drawing shows (drill and pitch from the datasheet); keep the
    paste windows between them, cover them on the far side where the fabricator offers it, and exempt those
