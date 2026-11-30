@@ -135,6 +135,8 @@ OK FOR PROTOTYPE: no blocker; no major open, or each remaining major has a named
 This verdict is about your review only. The board's release state is stated at the gate, from all reviews.
 
 Report
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/L3_MECHANICAL_FINDINGS.md after the skeleton, in this order: header (review type; model
 <MODEL> and effort <EFFORT>; date; reviewed checksum); verdict in the words above, with the IDs that must
 change; counts per severity; method; findings; images looked at (image, crop path, what I saw); coverage

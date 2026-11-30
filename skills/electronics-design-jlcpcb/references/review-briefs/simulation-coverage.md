@@ -106,6 +106,8 @@ READY WITH FIXES: no blocker; every major has a test to add or a model to change
 READY: no blocker and no major.
 
 Output
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/SC_SIM_COVERAGE_FINDINGS.md after <SKILL>/templates/REVIEW_FINDINGS.md: a header (model,
 effort, SHA-256 reviewed, date, counts per severity, method in five lines, verdict), your own question list,
 "What I saw", the checklist results, your re-runs (test, your number, theirs, agree or not), the findings,

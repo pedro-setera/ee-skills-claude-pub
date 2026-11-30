@@ -56,7 +56,7 @@ How to use it:
 | Silkscreen line width (and text stroke) | 0.15 mm was the minimum recorded in 2026-11; use 0.16 mm or more for new work and re-read the live minimum | [CAP] |
 | Outline tolerance | +/-0.2 mm, "regular" | [ORD2] |
 | Board thickness tolerance | +/-10 % | [REV], 2-layer board |
-| Lowest PCB price step | board <= 100 x 100 mm | [CAP] |
+| Lowest PCB price step | a single board <= 102 x 102 mm; a panel loses that special price | [LIVE; extra-charges page] |
 | Finishes offered (as recorded) | lead-free HASL, ENIG | [CAP] |
 | Material on the 4-layer stack | FR-4, TG155 | [FAB] |
 
@@ -110,7 +110,7 @@ The 4-layer board used JLCPCB's published stack **JLC04161H-7628**, 1.6 mm [FAB,
 
 - **Minimum PCB quantity: 5** [ORD2, "JLC's minimum"]. For a customer panel the count is panels, not the boards on them.
 - **Assembled quantity can be smaller than the PCB quantity:** 2 of 5 boards (4-layer) and 2 of 5 panels (2-layer) were assembled; the rest arrived bare. Details in `assembly.md`.
-- **Size step:** a board over 100 mm on one side leaves the lowest price step [CAP]. If the outline is still free, a board within 100 x 100 mm is cheaper.
+- **Size step:** a single board over 102 mm on one side leaves the special price [LIVE; the notes of 2026-11-07 said 100 mm, CAP]; a panel (V-cuts or routed lines between boards) loses it too. If the outline is still free, a board within 102 x 102 mm is cheaper.
 - **Outline shape:** a plain rectangle with no slots was chosen for cost. The fabricator's own pricing of slots and odd shapes: not recorded.
 
 ## 8. Order-number mark
@@ -131,7 +131,7 @@ From the 2-layer notes [ORD2, 2026-11]; names may have changed:
 
 ## 10. Where the sources disagree
 
-- **Via covering on 4 layers:** the ordering checklist and fab notes, written before the order, said "vias tented". The form offered plugged (free) or untented, not tented [ORD4]. Trust the form: write via covering as the order form offers it for this layer count on the day (tented or plugged); never untented by accident.
+- **Via covering on 4 layers:** the ordering checklist and fab notes, written before the order, said "vias tented". The form offered plugged (free) or untented, not tented [ORD4]; on another 4-layer order, of 2026-11, "Tented" was greyed out and "Plugged" was chosen, with the via size to plug in the remark. Trust the form: write via covering as the order form offers it for this layer count on the day (tented or plugged); never untented by accident.
 - **Edge clearance for assembly:** see `assembly.md` section 7 (2.5 mm from the held edge, and "parts within 3 to 5 mm of an edge need rails", two figures from two places).
 - **Tooling-hole size:** two of JLCPCB's own pages gave different sizes (1.152 mm in a FAQ, 2 mm in the article on process edges), and 2 mm holes in a customer panel were not found by its engineer, whose e-mail named no size. Rule: no tooling holes in the files, "Tooling holes: Added by JLCPCB" in the form (`assembly.md` section 5).
 

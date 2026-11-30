@@ -36,9 +36,9 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 
 - Both boards were ordered as **Economic** assembly, top side only [ORD4, ORD2].
 - **The two classes [LIVE]:**
-  - **Economic:** one side; 2, 4 or 6 layers, 0.8 to 1.6 mm, standard stacks only; a single board from 10 x 10 to 470 x 500 mm; **2 to 50 boards**; edge rails and fiducials not necessary; smallest package 0402, finest IC pitch 0.4 mm; no V-cut (a panel uses mouse bites); reflow 255 C, not adjustable.
+  - **Economic:** one side; 2, 4 or 6 layers, 0.8 to 1.6 mm, standard stacks only; a single board from 10 x 10 to 470 x 500 mm; **2 to 30 boards at 0.8 to 1.2 mm, 2 to 50 at 1.6 mm** (green HASL or ENIG, black HASL; the spec table), while assembly FAQ item 10 still says "more than 30 pieces" needs a panel: 50 is likely, not certain, so read the form; edge rails and fiducials not necessary; smallest package 0402, finest IC pitch 0.4 mm; no V-cut (a panel uses mouse bites); reflow 255 C, not adjustable.
   - **Standard:** a single board from **70 x 70** to 460 x 500 mm (a panel from 70 x 70 to 250 x 250 mm); **edge rails and fiducials necessary**; V-cut allowed; reflow 240 C.
-  - Above 50 boards JLCPCB highly recommends its own panel. A run of more than 50 boards is therefore Standard, and a board under 70 mm on a side then needs a panel (JLCPCB's or the customer's) that reaches 70 x 70 mm with rails. Settle the panel of every planned run at board definition (phase 8, step 12), not at the order: a batch of more than 50 small boards could not be ordered as planned.
+  - Above 50 boards JLCPCB highly recommends its own panel. A run of more than 50 boards (30 for thinner boards) is therefore Standard, and a board under 70 mm on a side then needs a panel (JLCPCB's or the customer's) that reaches 70 x 70 mm with rails. Settle the panel of every planned run at board definition (phase 8, step 12), not at the order: a batch of more than 50 small boards could not be ordered as planned.
   - Whether two-sided assembly or a part type forces Standard: read the live page.
 - **Through-hole parts and the class:** an estimate warned that several through-hole connectors might move the order to Standard, with higher fees [EST]. On the day, the 4-layer order with those connectors on the top side went through as Economic, with JLCPCB soldering the through-hole parts [ORD4]. The estimate had priced that as a through-hole labour line plus per-joint fees; the price lines of the real order were not recorded. Estimate both price paths before deciding; confirm on the form which class the order lands in.
 
@@ -58,7 +58,7 @@ Rails asked of JLCPCB on a single board [ORD4]:
 - Parts sat close to the long edges and a connector overhung one short edge, so the plan was 5 mm rails on the two long sides only, the overhanging edge free.
 - The sides were stated in the order remark (whether the form had a field for them was not recorded). The engineer then e-mailed to ask whether the remark should be followed or ignored, and the reply had to restate the rail sides [ENG].
 - A customer panel with its own rails (section 6) removes that question.
-- **Form field [LIVE, assembly terms 5.5]:** "Edge Rail/Fiducials: Added by Customer / Added by JLCPCB". No field chooses the sides: name them in one remark line that also says why ("5 mm rails on the two short edges only; the long edges are final edges with parts near them"). Rails arrive attached by default; removing them is a paid post-processing option [LIVE, rail article]. Where rails are needed and missing, or a board is under 70 mm, JLCPCB chooses a production method itself, mouse bites for instance [LIVE, assembly terms 5.14].
+- **Form field [LIVE, assembly terms 5.5]:** "Edge Rail/Fiducials: Added by Customer / Added by JLCPCB". An Economic order of single boards showed no such field at all [LIVE, an order form of 2026-11]. No field chooses the sides: name them in one remark line that also says why ("5 mm rails on the two short edges only; the long edges are final edges with parts near them"). Rails arrive attached by default; removing them is a paid post-processing option [LIVE, rail article]. Where rails are needed and missing, or a board is under 70 mm, JLCPCB chooses a production method itself, mouse bites for instance [LIVE, assembly terms 5.14].
 
 ## 5. Tooling holes
 
@@ -121,7 +121,9 @@ Fee structure as recorded for Economic assembly [EST, 2026-11]; the amounts are 
 - **Joints:** a fee per SMD joint (a fraction of a cent) and per through-hole joint (about 1.5 cents), plus a through-hole labour line.
 - **Special-component fee:** seen as a warning at the BOM step for one connector, a few cents per piece [ORD4]. It was a fee, not a missing part.
 - **X-ray [LIVE; assembly price page, 2026-10-22; assembly FAQ]:** applied automatically to QFN, LGA, BGA and other leadless parts, charged per part placed and falling with quantity (about USD 1.64 per part up to 10 parts, about USD 0.25 at 501 to 1,000). Count the leadless parts of the BOM times the assembled boards and put the line in the estimate.
-- **Standard class [LIVE, same page]:** setup about USD 25.6 (Economic about USD 8.2), stencil about USD 8.2, feeder loading about USD 1.5 per part line, fixtures about USD 41 for 100 to 199 boards, plus packing.
+- **Standard class [LIVE, same page]:** setup about USD 25.6 (Economic about USD 8.2), stencil about USD 8.2, feeder loading about USD 1.5 per part line, fixtures about USD 41 for 100 to 199 boards, plus packing: "$0.50 + $0.00003 x PCB area (cm2)", the page does not say per order or per board.
+- **Handling fee [LIVE, same page]:** when an order could be Economic or Standard, the price difference between the two must be at least USD 14.93; any shortfall is charged.
+- **Minimum assembly charge per board [LIVE]:** USD 0.48 (assembly price page) or USD 0.46 (panelizing page); a cheaper board is charged that much, and a panel avoids it.
 - **Parts:** at the price step reached by the order quantity, attrition and minimums included.
 - Then PCB, shipping and import VAT.
 

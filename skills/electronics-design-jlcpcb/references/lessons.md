@@ -435,6 +435,11 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Cost: a full regeneration of the 3D set and every picture made from it.
 - Check: Mark every dimension as sourced (drawing, caliper) or estimated, and take cut-outs from the drawing. Build third-party stacks from the maker's assembly guide, check modules for parts on both faces and pins below, prefer the user's photos over vendor models for cable positions, and reconcile the model with the part actually bought.
 
+### A contradiction in the box drawing accepted once
+- Happened: A board was placed on the post pitch printed on one sheet of the box maker's drawing while another sheet drew a different pitch; with two screws it only shifted the board and was accepted. A later variant with four screws rested on the same number, where it decided the fit, and the variant study did not reopen it; a board review caught it.
+- Cost: a near-miss: a board that would not have fitted its box.
+- Check: List every enclosure dimension accepted as UNKNOWN or on which the drawing contradicts itself, with the one measurement that settles it (phase 8, step 4). Any change of the mounting holes re-opens that list; the fit study and the mechanical review name each item, and the gate asks for the measurement.
+
 ### Fastener access not modelled
 - Happened: One screw could not be reached because a lid screw block sat in the screwdriver line, a pan head touched a pin header, and connector spacing left less than the wrench width for the nuts; a screw assumed to be M2 was really M2.5.
 - Cost: a clamp and a new assembly order invented during assembly.

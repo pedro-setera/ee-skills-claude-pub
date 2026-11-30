@@ -150,6 +150,8 @@ OK FOR PROTOTYPE: no blocker; no major open, or each remaining major has a named
 This verdict is about your review only. The board's release state is stated at the gate.
 
 Report
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/LB_BOARD_FINDINGS.md. Its first page is the report, and must stand alone:
   header (review type LB; model <MODEL>, effort <EFFORT>; date; the checksum reviewed; minutes used);
   the verdict in the words above, in one sentence why;

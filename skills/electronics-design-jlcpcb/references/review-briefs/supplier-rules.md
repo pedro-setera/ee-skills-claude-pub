@@ -123,6 +123,8 @@ ORDER WITH NOTES: no blocker; the notes say what to watch on the order form and 
 ORDER: every rule met with margin, nothing UNKNOWN that matters.
 
 Report
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/SR_SUPPLIER_RULES_FINDINGS.md after the skeleton, in this order: header (review type; model
 <MODEL> and effort <EFFORT>; date; checksum of the zip); verdict in the words above; counts per severity; the
 rule checklist with its sources; the measurements; findings; images looked at (image, crop path, what I saw);

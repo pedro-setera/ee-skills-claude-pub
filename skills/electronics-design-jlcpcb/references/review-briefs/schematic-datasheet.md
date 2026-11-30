@@ -141,6 +141,8 @@ READY WITH FIXES: no blocker; every major has a concrete fix. Name the IDs that 
 READY: no blocker and no major.
 
 Output
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/S1_DATASHEET_FINDINGS.md after <SKILL>/templates/REVIEW_FINDINGS.md: a header (model, effort,
 SHA-256 reviewed, date, counts per severity, method in five lines, verdict), "What I saw", the checklist
 results, the findings, the coverage statement, your answers to the lead's questions.

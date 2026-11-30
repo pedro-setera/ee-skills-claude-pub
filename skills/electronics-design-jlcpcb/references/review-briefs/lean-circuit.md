@@ -122,6 +122,8 @@ READY WITH FIXES: no blocker; every major has a concrete fix. Name the IDs that 
 READY: no blocker and no major.
 
 Report
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/LC_CIRCUIT_FINDINGS.md. Its first page is the report, and must stand alone:
   header (review type LC; model, effort; date; the SHA-256 reviewed; minutes used);
   the verdict in the words above, in one sentence why;

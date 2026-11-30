@@ -96,6 +96,7 @@ When the user asks "what do you think?", "is it better to...?", or discusses an 
 - An agent that drives a browser for a long check narrates progress ("12 of 15 strips done, no finding yet").
 - No waiting loop without a timeout. After each agent ends, check that it left no process running.
 - An agent's report is a claim. Check the result or the diff before telling the user it is done.
+- A reviewer also returns its full report as text in its final message: some agent harnesses do not let a subagent write a report file. When the findings file is missing, save that text as the file, unchanged.
 
 ## 6. Files and state
 

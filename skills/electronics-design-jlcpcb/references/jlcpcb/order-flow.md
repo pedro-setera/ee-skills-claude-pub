@@ -16,6 +16,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[ORD4]** a 4-layer board, 5 PCBs, 2 assembled, Economic, 2026-11; payable at once.
 - **[ORD2]** a 2-layer customer panel, 5 panels, 2 assembled, shipped to a collection warehouse, 2026-11; payable after a file review.
 - **[SIS]** a cable order and a CNC order at sister services in the same month, where the step is the same.
+- **[ORD3]** a 4-layer board of another project, 5 boards, Economic assembly, single boards, 2026-11.
 
 Option names are the ones seen then. The form changes: read every label on the day and write the value you set into the ordering checklist.
 
@@ -63,7 +64,7 @@ Click options by their page element, never by screen coordinates. After each gro
 - Pitfall [ORD4]: the assembly terms box was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
 
 **Step 7. Assembly options.**
-- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 50 boards, Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4); "Confirm parts placement: Yes" (`assembly.md`).
+- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); "Confirm parts placement: Yes" (`assembly.md`).
 - Read back: the class the order landed in (Economic or Standard) and the assembled quantity.
 
 **Step 8. Upload the BOM and the placement file.**
@@ -87,7 +88,7 @@ Click options by their page element, never by screen coordinates. After each gro
 - If the design carries a known oddity (for example a header whose real pitch differs from JLCPCB's library pitch, or a connector that overhangs the edge on purpose), state it in the remark so the engineer does not have to ask.
 
 **Step 13. Order remark.**
-- Set: two or three plain lines, prepared in the checklist, that add only what the form fields cannot say. Example (2-layer panel): rails and mouse bites only on the two short ends; the long edges are final routed edges; hold the panel by its rails.
+- Set: two or three plain lines, prepared in the checklist, that add only what the form fields cannot say. There are two remark fields: the PCB remark takes at most 200 characters, and the assembly remark is a separate field (300 characters were accepted) [ORD3]. Write each text for its own field (board matters in the PCB remark; rails, hand-fit and placement matters in the assembly remark) and count its characters before the order. Example (2-layer panel): rails and mouse bites only on the two short ends; the long edges are final routed edges; hold the panel by its rails.
 - Pitfalls: a remark must never contradict a form field; it is not a place for questions. On [ORD4] a remark with several points (hand-fit parts, rail sides, an intended overhang) led the engineer to ask whether to follow or ignore it, which cost an e-mail round. Fewer, plainer lines; anything the panel design can say for itself (the rails) goes into the panel instead, and the tooling holes are the form field's (`assembly.md` section 5).
 
 **Step 14. Customs description.**

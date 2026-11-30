@@ -133,6 +133,8 @@ READY WITH FIXES: no blocker; every major has a concrete fix. Name the IDs that 
 READY: no blocker and no major.
 
 Output
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/S2_SYSTEM_FINDINGS.md after <SKILL>/templates/REVIEW_FINDINGS.md: a header (model, effort,
 SHA-256, date, counts, method, verdict), "What I saw", checklist results, edge cases walked, findings, coverage statement, answers to the
 lead. For a closure scope write <REVIEWS>/VERIFY_<round>_S2.md (the round named in

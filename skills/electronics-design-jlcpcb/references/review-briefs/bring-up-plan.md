@@ -135,6 +135,8 @@ READY: every step traced, numeric and safe.
 This verdict is about the plan. It says nothing about the board's release state.
 
 Report
+Return the full report as text in your final message as well, word for word: some agent harnesses do not let a
+subagent write report files, and the coordinator then saves it.
 Write <REVIEWS>/BU_BRING_UP_FINDINGS.md after the skeleton: header (review type; model <MODEL>, effort
 <EFFORT>; date; checksum of the plan); verdict in the words above; counts; method; findings; the trace table
 of item I; images looked at (image, crop path, what I saw); coverage statement; the lead's questions.
