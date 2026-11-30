@@ -3,7 +3,8 @@
 What it does
     From one board file, on private copies (the design folder is never written to):
       1. Gerbers of every copper layer of the board plus paste, silkscreen, mask and outline, and the Excellon
-         drill files (plated and non-plated apart) with their drill maps, into <out>/jlc/gerbers/, and a zip of them.
+         drill files (plated and non-plated apart) with their drill maps, into <out>/jlc/gerbers/, and a zip of them
+         (the maps on purpose: JLCPCB recommends them; references/jlcpcb/order-flow.md, step 1).
       2. The placement file (CPL) in JLCPCB's upload layout, written from the derivation of jlc_rotations.py:
          rotation and origin of every part from JLCPCB's own footprint. It is written only when every part to
          place has a derived or declared rotation; then a second, fresh derivation is compared with the file.

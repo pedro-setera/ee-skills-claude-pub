@@ -40,6 +40,7 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 1. Upload the Gerber zip.**
 - Set: the zip from the upload folder, through the Gerber upload button ("Add gerber file" in 2026-11). Only the zip was accepted [ORD4].
+- Contents: the Gerbers, the two Excellon drill files (plated and non-plated) and their Gerber drill maps, all put there by `scripts/fab_package.py` on purpose. JLCPCB's file-preparation page lists the drill map among the layers it recommends; its KiCad 9 page names the Gerbers and the two drill files and says nothing against maps (both read 2026-11-30); [ORD4] was uploaded with the maps and read the right layer count. Keep them in; a reviewer who fears a map read as a layer checks the detected layers instead (next line).
 - Read back: the layer count and board size JLCPCB detected. [ORD4] showed the right layer count and the board size to 0.01 mm. Compare both with the fab notes to 0.1 mm.
 - Pitfall: if the detected size or layer count differs, stop. A missing inner layer or a wrong outline shows here first.
 
