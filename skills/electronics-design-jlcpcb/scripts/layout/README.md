@@ -20,7 +20,8 @@ All coordinates are KiCad's own: millimetres, x to the right, y downwards.
 
 **No window, ever.** In KiCad's Python every message of KiCad's log becomes a message box that blocks the script.
 The helpers send the log to stderr before their first pcbnew call. A script of your own that calls pcbnew
-directly calls `layout.quiet_wx()` first. Give every child process a time limit.
+directly calls `layout.quiet_wx()` first (it also switches KiCad's assertion boxes off) and reads a via's size
+with a layer, `GetWidth(pcbnew.F_Cu)`. Give every child process a time limit.
 
 ## When to use them, and when not
 

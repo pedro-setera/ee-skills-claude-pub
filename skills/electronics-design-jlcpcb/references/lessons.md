@@ -858,6 +858,11 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Cost: interrupted work and a risk of a corrupted board file.
 - Check: Do every board read and write through `scripts/kicad_io.py` (lock per board, stale-lock cleanup, completeness check, atomic write), and copy someone else's project before opening it.
 
+### A box of KiCad's that stopped an agent's own script
+- Happened: Agents' own scripts in KiCad's Python read a via's width without a layer. KiCad 9 keeps its internal assertions, so a "Debug Alert" box opened on the user's screen again and again; each one blocked its script until the user answered, and "Yes" killed the script.
+- Cost: stalled agents, and a user called to click boxes.
+- Check: Code of your own that imports KiCad's Python calls `kicad_io.quiet_wx()` first or loads through `kicad_io.load_board()`, and reads a via's size with a layer (`references/working-rules.md` section 6). The skill's own scripts do both; a test shows the bare call opening the box and each remedy preventing it.
+
 ### Heavy jobs on one core
 - Happened: Clash checks ran for hours on one core, and a later run with one worker per core exhausted memory; capping workers by free memory nearly halved a long job with identical results.
 - Cost: hours of waiting, then a crashed run.

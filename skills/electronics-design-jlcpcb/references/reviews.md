@@ -22,7 +22,7 @@ The designer checks what the designer thought of. On real boards, independent re
 - A reviewer is a fresh agent. It gets the frozen files and no conclusions.
 - Reviewers of the same stage do not see each other's reports.
 - A reviewer reports only. It changes nothing in the design.
-- A reviewer uses its own reading of the files and its own scripts where it re-computes something. A check against the generator's own source proves nothing.
+- A reviewer uses its own reading of the files and its own scripts where it re-computes something. A check against the generator's own source proves nothing. Its own code that imports KiCad's Python follows `references/working-rules.md` section 6, so that no box of KiCad's opens on the user's screen.
 - The same holds for a design the user brings. You did not design it, but your own reading is the intake, not the review: the gates still need these briefs run by fresh agents on a frozen copy (`references/existing-designs.md`).
 
 ## 2. The reviews, their prefixes and files

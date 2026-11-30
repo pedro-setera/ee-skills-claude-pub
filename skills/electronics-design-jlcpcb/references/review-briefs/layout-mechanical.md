@@ -41,6 +41,9 @@ Inputs
 - Scripts you may run but not edit: <SKILL>/scripts/ ; rules: <SKILL>/references/pcb-rules/connectors-mechanical.md
 - Report skeleton: <SKILL>/templates/REVIEW_FINDINGS.md
 - Your own folder for copies, downloads and scripts: <SCRATCH>. Never run anything inside <FROZEN>.
+- Your own code that imports KiCad's Python calls `quiet_wx()` of <SKILL>/scripts/kicad_io.py before its first
+  pcbnew call and reads a via's size with a layer (`GetWidth(pcbnew.F_Cu)`): otherwise a box of KiCad's
+  stops it on the user's screen until somebody clicks (`references/working-rules.md` section 6).
 - Questions from the lead. Answer them; they are suspicions, not facts: <QUESTIONS>
 
 Method
