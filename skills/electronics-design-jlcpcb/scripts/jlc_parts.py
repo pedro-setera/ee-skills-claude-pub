@@ -1022,18 +1022,38 @@ def _write(out_dir: str, name: str, md: str, data: dict) -> str:
     return os.path.join(out_dir, name + ".md")
 
 
-def _mode_lines(answers: Answers, pace: HostPace | None, cfg: dict) -> tuple[list[str], dict]:
-    """How the answers were obtained: for the head of every report."""
+def _mode_lines(answers: Answers, pace: HostPace | None, cfg: dict, used_times: list | None = None) -> tuple[list[str], dict]:
+    """How the answers were obtained: for the head of every report. used_times: the dates of the answers the report
+    judged by (bom-check); the head then names their span, not that of every answer in the file (an old answer of a
+    part that left the BOM must not make a fresh check look old)."""
     info: dict = {"mode": answers.mode}
     if answers.offline:
         times = [t for p in answers.parts.values() for s in ("jlc", "lcsc")
                  if (t := _parse_time((p.get(s) or {}).get("asked")))]
         newest, oldest = (max(times), min(times)) if times else (None, None)
         age_h = (_now() - oldest).total_seconds() / 3600 if oldest else None
-        info.update(answers_file=os.path.basename(answers.offline), answers_from=_stamp(oldest) if oldest else None,
+        name = os.path.basename(answers.offline)
+        info.update(answers_file=name, answers_from=_stamp(oldest) if oldest else None,
                     answers_to=_stamp(newest) if newest else None, age_hours=round(age_h, 1) if age_h else None)
+        if used_times:
+            dated = [t for t in used_times if t is not None]
+            u_old, u_new = (min(dated).astimezone(), max(dated).astimezone()) if dated else (None, None)
+            u_age = (_now() - u_old).total_seconds() / 3600 if u_old else None
+            undated = len(used_times) - len(dated)
+            info.update(used_from=_stamp(u_old) if u_old else None, used_to=_stamp(u_new) if u_new else None,
+                        used_age_hours=round(u_age, 1) if u_age is not None else None, used_undated=undated)
+            if u_old is None:
+                line = f"**Offline: the saved answers used here carry no date** (file `{name}`). This is not today's stock."
+            elif not undated and u_old.date() == _now().date():
+                line = (f"**Offline: saved answers of today's live check**, {u_old:%H:%M} to {u_new:%H:%M} (file `{name}`; "
+                        f"the oldest answer used is {u_age:.1f} h old).")
+            else:
+                line = (f"**Offline: saved answers of {u_old:%Y-%m-%d %H:%M} to {u_new:%Y-%m-%d %H:%M}** (file `{name}`; "
+                        f"the oldest answer used is {u_age:.0f} h old" + (f"; {undated} answer(s) used carry no date"
+                                                                          if undated else "") + "). This is not today's stock.")
+            return [line], info
         when = f"{oldest:%Y-%m-%d %H:%M}" if oldest else "an unknown time"
-        line = (f"**Offline: saved answers of {when}** (file `{os.path.basename(answers.offline)}`"
+        line = (f"**Offline: saved answers of {when}** (file `{name}`"
                 + (f", {age_h:.0f} h old" if age_h is not None else "") + "). This is not today's stock.")
         return [line], info
     assert answers.live is not None and pace is not None
@@ -1261,11 +1281,11 @@ def cmd_bom_check(a, cfg, answers: Answers, pace, out_dir: str, tmp: str) -> int
     n = {s: sum(1 for r in rows if r["status"] == s) for s in
          ("OK", "SHORT", "NOT FOUND", "UNKNOWN", "NO NUMBER", "BAD NUMBER", "GENERIC")}
     short = n["SHORT"] + n["NOT FOUND"]
-    head, info = _mode_lines(answers, pace, cfg)
     # the age that counts: of the answers this check judged by, not of every answer in the file (an old search
     # result for a part that left the BOM must not make a refreshed check stale); an answer without a date is stale
     used = [r for r in rows if r["need"] and r["status"] in ("OK", "SHORT", "NOT FOUND")]
     times = [_parse_time(r["asked"]) for r in used]
+    head, info = _mode_lines(answers, pace, cfg, used_times=times)
     age = (_now() - min(times)).total_seconds() / 3600 if used and None not in times else None
     stale = bool(answers.offline and cfg["max_age_hours"] is not None and used
                  and (age is None or age > cfg["max_age_hours"]))
@@ -1990,7 +2010,10 @@ def main(argv=None) -> int:
                     help=f"candidates shown (default {CANDIDATES_SHOWN}, at most {COMMUNITY_ROWS})")
     lk = sub.add_parser("lookup", help="stock, class and prices of LCSC numbers")
     lk.add_argument("codes", nargs="+", help="LCSC numbers (C12345)")
-    bc = sub.add_parser("bom-check", help="dated stock table for N boards plus spares")
+    bc = sub.add_parser("bom-check", help="dated stock table for N boards plus spares",
+                        description="Dated stock table for N boards plus spares. It needs one of the options given before "
+                                    "the subcommand: --live (asks the suppliers' public services; the user's yes) or "
+                                    "--offline [FILE] (saved answers, no network). With neither it cannot run (exit 2).")
     bc.add_argument("bom", nargs="?", help="BOM table (CSV), KiCad netlist or root schematic")
     bc.add_argument("--offboard", help="CSV list of the off-board parts")
     bc.add_argument("--boards", type=int, help="number of boards (default 5)")
