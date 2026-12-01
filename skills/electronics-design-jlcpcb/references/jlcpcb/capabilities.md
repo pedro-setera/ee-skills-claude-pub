@@ -25,7 +25,8 @@ Source tags used below:
 - **[ORD2]** the order-form notes of a 2-layer board ordered as a customer panel, written 2026-11 with the line "check the option names on the day".
 - **[FAB]** the 4-layer board's fab notes and ordering checklist, 2026-11.
 - **[REV]** independent layout reviews of those two boards, 2026-11.
-- **[LIVE]** JLCPCB's live pages, read 2026-11 by a supplier-rules review: the Rigid PCB Capabilities page and help articles, each named where it is used, with the date the page shows.
+- **[LIVE]** JLCPCB's live pages, read 2026-11 by the supplier-rules reviews of two boards: the Rigid PCB Capabilities page and help articles, each named where it is used, with the date the page shows.
+- **[ORD3B]** the order form, BOM page and cart of a 4-layer board (Economic assembly, 5 PCBs, 2 assembled, single boards), filled 2026-11 up to the last checkout step.
 
 How to use it:
 - Set the KiCad rule file from section 2 with margin above every minimum. The boards on record used 0.15 / 0.15 mm track and space where 0.09 / 0.09 mm was allowed, and kept copper 0.25 to 0.30 mm from the edge where 0.2 mm was allowed. Margin costs nothing on a sample board and removes a class of engineering questions.
@@ -42,18 +43,20 @@ How to use it:
 | Via drill / via pad diameter, multilayer | >= 0.15 / 0.25 mm | [CAP] |
 | Via drill / pad at no extra cost | 0.3 / 0.6 mm | [CAP] |
 | Annular ring of a plated hole, multilayer, 1 oz | recommended >= 0.20 mm, absolute minimum 0.15 mm; for vias the via minimum implies 0.05 mm | [LIVE]; vias derived |
-| Minimum hole-wall plating | not recorded; read the live page; until then UNKNOWN in the worksheet, with a stated conservative assumption | - |
+| Hole-wall plating | 18 um average; no minimum given (an average allows thinner spots): a calculation that needs the minimum states the value it uses as an assumption, at most the average (`../pcb-rules/general.md` GEN-32) | [LIVE] |
 | Hole to hole, wall to wall | vias >= 0.20 mm; plated pad holes >= 0.45 mm (the 2026-11-07 notes said 0.5 mm) | [LIVE] |
 | Via hole / plated hole / non-plated hole to a track | >= 0.20 / 0.28 (0.35 recommended) / 0.20 mm | [LIVE] |
-| Copper to board edge | >= 0.2 mm; 0.3 mm recommended | [CAP] |
+| Copper to a routed board edge | >= 0.2 mm, no recommended value on the live page (earlier notes said 0.3 mm recommended) | [LIVE] |
 | Copper to a V-cut edge | >= 0.40 mm | [LIVE] |
 | Plated hole (PTH) drill | >= 0.3 mm | [CAP] |
-| Plated slot width | >= 0.5 mm | [CAP] |
+| Plated slot width, multilayer | >= 0.35 mm (earlier notes said 0.5 mm) | [LIVE] |
+| Non-plated slot width | >= 1.0 mm | [LIVE] |
 | Non-plated hole (NPTH) | >= 0.5 mm | [CAP] |
 | Solder-mask web between pads | >= 0.1 mm | [CAP] |
 | Solder-mask opening to a neighbouring track or via | >= 0.09 mm; openings 1:1 with the pads are accepted (laser imaging since June 2025) | [LIVE] |
 | Silkscreen text height | >= 1.0 mm | [CAP] |
 | Silkscreen line width (and text stroke) | 0.15 mm was the minimum recorded in 2026-11; use 0.16 mm or more for new work and re-read the live minimum | [CAP] |
+| Pad to silkscreen | >= 0.15 mm (house clearances: `../pcb-rules/silkscreen.md` section 4) | [LIVE] |
 | Outline tolerance | +/-0.2 mm, "regular" | [ORD2] |
 | Board thickness tolerance | +/-10 % | [REV], 2-layer board |
 | Lowest PCB price step | a single board <= 102 x 102 mm; a panel loses that special price | [LIVE; extra-charges page] |
@@ -87,7 +90,7 @@ The 4-layer board used JLCPCB's published stack **JLC04161H-7628**, 1.6 mm [FAB,
 | Prepreg 7628 | glass and resin | 0.2104 mm | 4.4 |
 | L4 outer copper | 1 oz finished | 0.035 mm | - |
 
-- The order form asks for the layer order. Keep it in the board's fab-notes file and set it on the form from there: L1 = F_Cu, L2 = In1_Cu, L3 = In2_Cu, L4 = B_Cu [FAB].
+- The order form asks for the layer order. Keep it in the board's fab-notes file and set it on the form from there: L1 = F_Cu, L2 = In1_Cu, L3 = In2_Cu, L4 = B_Cu [FAB]. On [ORD3B] the field ("Specify layer sequence") was set but not kept: the cart showed it empty, and JLCPCB then orders the layers by the file names. Read it back in the cart and check the layer order at the production-file confirmation (`order-flow.md` step 3).
 - Inner copper on the standard 4-layer stack is 0.5 oz: use it in every current and voltage-drop calculation for inner pours [CAP].
 - The 2-layer board was 1.6 mm, 1 oz [ORD2].
 - **When 4 layers:** A board with a switching converter gets 4 layers, because a ground plane next to the parts is the better-performing choice (PWR-05). 2 layers are accepted only when all three hold: the converter's own maker shows a 2-layer layout with its measured results (an evaluation board on 2 layers); that layout is copied (hot loop, ground, keep-outs); and no receiver, antenna or sensitive analog input shares the board. In every other case 4 layers. A board with a radio or a sensitive analog input also gets 4 layers by default (the exits are in `../phases/08-board-definition.md` step 9). A simple board with none of these may be 2 layers. Show the user the price difference in either case. With 4 layers both inner layers are ground (layer plan in `../pcb-rules/general.md` GEN-03): L2 and L3 sit about 1.07 mm apart on this stack, so a supply plane there adds almost no decoupling. On the record the extra cost was estimated as small (estimate, 2026-11), and the converter maker recommended 4 layers.
@@ -123,7 +126,7 @@ The 4-layer board used JLCPCB's published stack **JLC04161H-7628**, 1.6 mm [FAB,
 
 From the 2-layer notes [ORD2, 2026-11]; names may have changed:
 - Base material FR-4; layers; dimensions (detected from the Gerbers); PCB quantity; "different designs: 1".
-- **Delivery format:** "Panel by Customer" for a panel made in KiCad; single board otherwise.
+- **Delivery format:** "Panel by Customer" for a panel made in KiCad; single board otherwise. "Panel by JLCPCB" (with edge rails too) asks for at least 70 x 70 mm, also for one board with rails (`assembly.md` section 4).
 - Thickness 1.6 mm; outer copper 1 oz; mask colour; silk colour.
 - Surface finish; via covering; outline tolerance.
 - Castellated holes, edge plating, gold fingers: all "No".
@@ -138,12 +141,12 @@ From the 2-layer notes [ORD2, 2026-11]; names may have changed:
 ## 11. Not recorded here: read the live capabilities page
 
 - Track and space, minimum drill and annular ring for 1, 2 and 6+ layer boards.
-- Minimum hole-wall (barrel) plating, needed by the via area check (`../pcb-rules/general.md` GEN-32).
+- Minimum hole-wall (barrel) plating (only the 18 um average is given: section 2), needed by the via area check (`../pcb-rules/general.md` GEN-32).
 - Minimum and maximum board size; thickness options other than 1.6 mm; copper weights other than 1 oz outer and 0.5 oz inner.
 - Finishes other than lead-free HASL and ENIG; ENIG gold thickness; the price of each finish.
 - Mask colours offered and their effect on lead time, price and assembly; silk colours.
 - Impedance-control option: stacks, tolerance, price.
 - Via-in-pad price on 4 layers; tenting rules per layer count after 2026-11.
-- Slot, cut-out and castellation rules; hole-size tolerance; maximum panel size.
+- Slot length, cut-out and castellation rules (slot widths: section 2); hole-size tolerance; maximum panel size.
 - Standard lead times and expedited options.
 - Stack names for 6 layers and up.

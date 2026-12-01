@@ -59,7 +59,8 @@
 # before this rule existed keeps its old fill: refill, save, and measure the exported Gerbers too
 # (edge_check.py), because DRC judges a refilled copy.
 
-# SET: the page's recommended value, not its minimum
+# SET: the page's minimum plus a margin. JLCPCB, read 2026-11: >= 0.2 mm to a routed edge and no
+# recommended value; 0.3 mm keeps a margin above it.
 (rule "JLCPCB: copper to board edge"
   (severity error)
   (constraint edge_clearance (min 0.3mm)))

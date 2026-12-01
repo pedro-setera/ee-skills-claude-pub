@@ -30,7 +30,8 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[EST]** the cost estimate for 5 assembled samples, 2026-11, built from live part prices and the published fees.
 - **[ENG]** the assembler's engineering e-mails, 2026-11.
 - **[REV]** independent layout and electrical reviews of the two boards, 2026-11.
-- **[LIVE]** JLCPCB's live pages, read 2026-11 by a supplier-rules review: the PCB Assembly Capabilities page; the help articles on panelization (updated 2026-11-10), edge rails and fiducials (2026-09-09), the assembly price (2026-10-22) and the stencil data of SMT orders; the assembly FAQ; the assembly terms, sections 5.5 and 5.14.
+- **[LIVE]** JLCPCB's live pages, read 2026-11 by the supplier-rules reviews of two boards: the PCB Assembly Capabilities page; the help articles on panelization (updated 2026-11-10), edge rails and fiducials (2026-09-09), the assembly price (2026-10-22), fixtures and pallets in SMT soldering (updated 2026-11) and the stencil data of SMT orders; the assembly FAQ (2026-09-09); the assembly terms, sections 5.5 and 5.14.
+- **[ORD3B]** the order form, BOM page and cart of a 4-layer board (Economic, 5 PCBs, 2 assembled, single boards), filled 2026-11 up to the last checkout step (`order-flow.md` section 1).
 
 ## 2. Economic or standard assembly
 
@@ -59,6 +60,8 @@ Rails asked of JLCPCB on a single board [ORD4]:
 - The sides were stated in the order remark (whether the form had a field for them was not recorded). The engineer then e-mailed to ask whether the remark should be followed or ignored, and the reply had to restate the rail sides [ENG].
 - A customer panel with its own rails (section 6) removes that question.
 - **Form field [LIVE, assembly terms 5.5]:** "Edge Rail/Fiducials: Added by Customer / Added by JLCPCB". An Economic order of single boards showed no such field at all [LIVE, an order form of 2026-11]. No field chooses the sides: name them in one remark line that also says why ("5 mm rails on the two short edges only; the long edges are final edges with parts near them"). Rails arrive attached by default; removing them is a paid post-processing option [LIVE, rail article]. Where rails are needed and missing, or a board is under 70 mm, JLCPCB chooses a production method itself, mouse bites for instance [LIVE, assembly terms 5.14].
+- **"Panel by JLCPCB with the Edge Rails" [LIVE; panelization article, item 8]:** JLCPCB adds the rails, with fiducials and tooling holes on them. On the form (delivery format "Panel by JLCPCB") the panel must reach 70 x 70 mm, a 1 x 1 panel too: a narrow board with 5 mm rails on its long sides, still under 70 mm wide, was refused, "panel size should be at least 70x70mm", and went as a single PCB with the rail sides in the assembly remark [ORD3B].
+- **Rail removal [ORD3B]:** the assembly form offers "Depanel boards & edge rail before delivery"; Yes cost USD 2.32 for 2 assembled boards, charged after review, and adds one build day.
 
 ## 5. Tooling holes
 
@@ -84,7 +87,7 @@ Used when a board is too small, or its parts too close to the edges, for the ass
 
 - **Assembly terms (help article 61), read twice in 2026-11 [LIVE]:** component bodies at least 2.5 mm from the edge the line holds. The 2-layer board had parts 0.4 mm from its edges, so it became a customer panel with rails; on the panel the parts sat well beyond that from the rails' outer edges [PAGES, REV].
 - **Capability notes [CAP], 2026-11:** "parts within 3 to 5 mm of an edge need rails". This is a wider band than the 2.5 mm in the terms; the records do not reconcile them. Use the larger figure, or add rails.
-- **Parts past the board edge** need JLCPCB's agreement [CAP]. A panel-type connector on the 4-layer board overhung the routed edge: declare it in the remark as intended, and keep rails off that edge.
+- **Parts past the board edge** need JLCPCB's agreement [CAP]. A panel-type connector on the 4-layer board overhung the routed edge: declare it in the remark as intended, and keep rails off that edge. JLCPCB's fixtures article [LIVE; "Uses for fixtures and pallets during SMT soldering", updated 2026-11] covers such parts: a fixture is used when a part extends beyond the board edge.
 
 ## 8. Through-hole parts
 
@@ -119,7 +122,8 @@ Fee structure as recorded for Economic assembly [EST, 2026-11]; the amounts are 
 - **Stencil fee:** once per order (about USD 1.5).
 - **Extended-part fee:** once per order for each extended part type (about USD 3 each). Basic parts carry none (`parts-library.md`).
 - **Joints:** a fee per SMD joint (a fraction of a cent) and per through-hole joint (about 1.5 cents), plus a through-hole labour line.
-- **Special-component fee:** seen as a warning at the BOM step for one connector, a few cents per piece [ORD4]. It was a fee, not a missing part.
+- **The FAQ is older than the price page [LIVE]:** the assembly FAQ (2026-09-09) gives USD 8.00 setup and USD 0.0173 per through-hole joint; the assembly price page (updated 2026-10-22) gives USD 8.18 and USD 0.0164. Take the fees from the price page.
+- **Special-component fee:** seen as a warning at the BOM step for one connector, a few cents per piece [ORD4]. It was a fee, not a missing part. On [ORD3B] it was USD 0.03 per piece, and that part's line came up unselected (`order-flow.md` step 9).
 - **X-ray [LIVE; assembly price page, 2026-10-22; assembly FAQ]:** applied automatically to QFN, LGA, BGA and other leadless parts, charged per part placed and falling with quantity (about USD 1.64 per part up to 10 parts, about USD 0.25 at 501 to 1,000). Count the leadless parts of the BOM times the assembled boards and put the line in the estimate.
 - **Standard class [LIVE, same page]:** setup about USD 25.6 (Economic about USD 8.2), stencil about USD 8.2, feeder loading about USD 1.5 per part line, fixtures about USD 41 for 100 to 199 boards, plus packing: "$0.50 + $0.00003 x PCB area (cm2)", the page does not say per order or per board.
 - **Handling fee [LIVE, same page]:** when an order could be Economic or Standard, the price difference between the two must be at least USD 14.93; any shortfall is charged.
@@ -148,7 +152,7 @@ The cost model, from the 5-sample estimate:
 - Current setup, stencil, joint and extended-part fees; whether preferred parts pay the extended-part fee.
 - Maximum part height (board and panel sizes: section 2).
 - Whether JLCPCB returns or keeps leftover parts; options for consigned (customer-supplied) parts.
-- Depanelling service and its price; conformal coating; test options (X-ray: section 12).
+- Depanelling prices other than the one seen (section 4); conformal coating; test options (X-ray: section 12).
 
 ## 14. Process limits of a part: what to read on the day
 

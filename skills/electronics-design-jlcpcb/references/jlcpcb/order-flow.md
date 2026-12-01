@@ -17,6 +17,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[ORD2]** a 2-layer customer panel, 5 panels, 2 assembled, shipped to a collection warehouse, 2026-11; payable after a file review.
 - **[SIS]** a cable order and a CNC order at sister services in the same month, where the step is the same.
 - **[ORD3]** a 4-layer board of another project, 5 boards, Economic assembly, single boards, 2026-11.
+- **[ORD3B]** a 4-layer board, 5 PCBs, 2 assembled, Economic assembly, single boards, 2026-11: form, BOM page and cart filled up to the last checkout step.
 
 Option names are the ones seen then. The form changes: read every label on the day and write the value you set into the ordering checklist.
 
@@ -48,9 +49,11 @@ Click options by their page element, never by screen coordinates. After each gro
 **Step 2. Base options.**
 - Set: base material, layers, PCB quantity (5 is the minimum), different designs (1), delivery format ("Panel by Customer" for a panel made in KiCad, single board otherwise).
 - Read back: the quantity counts panels when the delivery format is a panel.
+- Pitfall [ORD3B]: "Panel by JLCPCB" asks for at least 70 x 70 mm, also for one board with rails; a narrow board with 5 mm rails was refused and went as a single PCB with the rail sides in the assembly remark (`assembly.md` section 4).
 
 **Step 3. Stack and copper.**
 - Set: thickness, outer copper, the published stack (for example JLC04161H-7628 on 4 layers) and the layer order from the fab notes. Impedance control only if the design planned it (`capabilities.md` section 4).
+- Read back: the layer order in the cart. On [ORD3B] "Specify layer sequence" was set but not kept (the cart showed it empty); JLCPCB then orders the layers by the file names, so check the layer order at the production-file confirmation (the form's "Confirm production file").
 
 **Step 4. Finish, mask, silk, vias.**
 - Set: ENIG or lead-free HASL (`capabilities.md` section 5); mask and silk colour; via covering as the order form offers it for this layer count on the day (tented or plugged), never untented by accident; with plugged vias, the remark names the via size to plug (`capabilities.md` section 3).
@@ -61,10 +64,10 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 6. Read every tick box on the page.**
 - Read back: every checkbox and radio button, including those you did not touch.
-- Pitfall [ORD4]: the assembly terms box was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
+- Pitfall [ORD4, ORD3B]: the assembly terms box ("I agree to the Terms and Conditions of JLCPCB assembly Service" on [ORD3B]) was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
 
 **Step 7. Assembly options.**
-- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); "Confirm parts placement: Yes" (`assembly.md`).
+- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); with rails, the rail removal ("Depanel boards & edge rail before delivery": paid, one more build day, `assembly.md` section 4) only as the user chooses; "Confirm parts placement: Yes" (`assembly.md`).
 - Read back: the class the order landed in (Economic or Standard) and the assembled quantity.
 
 **Step 8. Upload the BOM and the placement file.**
@@ -74,6 +77,7 @@ Click options by their page element, never by screen coordinates. After each gro
 **Step 9. Select and match every BOM line.**
 - Set: every line ticked; each line's LCSC number equal to the BOM's.
 - Pitfall [ORD4]: a warning "some lines have no part selected" came from one unticked connector row; the order could not go on until every line was ticked and matched.
+- Pitfall [ORD3B]: a part JLCPCB calls difficult (a connector: "The processing of this component is difficult. A special component fee of $0.0300 per piece will be charged.") came up unselected, with quantity 0. Select it by hand, then count the selected lines against the BOM again.
 
 **Step 10. Read the exact reason of each warning.**
 - Read back: open every warning and copy its text into the order log.
@@ -126,6 +130,7 @@ Click options by their page element, never by screen coordinates. After each gro
 - The button that creates the order ("Submit Order", "Place order"), paid or not, is the user's (`references/working-rules.md` section 3). Where it comes before the payment page, stop at the summary before it.
 - Send the user one message: what is in the order, the total with shipping and taxes, the destination, the payment deadline if a cut-off applies (section 4), the evidence status of the ordering checklist, and what they need to do. Notify by the channel agreed in the state file and check that it arrived.
 - The user enters the card and pays. If the tool refuses a click before that point (seen once at a sister service, 2026-11: a "Secure Checkout" button), do not work around it: give the user the exact steps (open the cart, choose the saved address, choose the shipping, pay) and the expected total.
+- The checkout does not keep its choices (address, shipping, payment method) between visits [ORD3B]: the user sets them again at checkout, so the message names each one to set.
 
 **Step 21. After payment.**
 - Verify that the order status changed (for example to "In Production") and save a screenshot.
