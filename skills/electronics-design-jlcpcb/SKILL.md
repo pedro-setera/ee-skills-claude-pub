@@ -203,4 +203,4 @@ The rules, finding format, severities and release states are in `references/revi
 - `references/lessons.md`: real mistakes, each with the check that prevents it.
 - `templates/`: skeletons for every project document.
 - `scripts/`: check and generation tools. Run them with `python -I scripts/<name>.py --help`.
-- Companion skill `enclosure-cables-jlc`: the box, the cables and their JLCCNC / LCSC Cable orders. Hand the board over with `scripts/interface_export.py` (it writes `mech/interface.json`); take back the keep-outs, connector exits and cable lengths.
+- Companion skill `enclosure-cables-jlc`: the box, the cables and their JLCCNC / LCSC Cable orders. Hand the board over with `scripts/interface_export.py` (it writes `mech/interface.json`); take back the keep-outs, connector exits and cable lengths. Before ordering the board or the box, the opening table of the companion skill `enclosure-cables-jlc` (its openings check and its opening rules OP-01 to OP-08: every opening named with its part, the gap per side after the coat, a close-up of each with its part in place, seen by the user) passes.

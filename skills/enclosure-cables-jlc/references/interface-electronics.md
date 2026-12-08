@@ -89,6 +89,9 @@ A fit finding goes back to the electronics side as one line: the row, the number
 **After any board change: regenerate the interface, run the build, read the fit rows.** Views, renders and drawings
 are made only from a board that fits.
 
+### Where a board meets a panel
+Connectors, lamps and buttons that come through a panel are where the two skills meet. The connector's mating face sits flush with the outer face or just behind it, set by the board's position (OP-03); each hole is sized to the nose or the lens, 0.2 to 1.0 mm per side after the coat (OP-02, OP-04 of `references/design-rules/openings.md`), not to the plug body. `openings.py`'s table with no failed row, and its close-ups seen by the user, is the gate before ordering the board or the box.
+
 ## 5. The two skills side by side
 
 | Step | Electronics skill | This skill | Passes |

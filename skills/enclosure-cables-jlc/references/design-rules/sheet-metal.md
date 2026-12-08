@@ -94,7 +94,7 @@ Sections waiting for the first parts on a bench are marked **PROVISIONAL**.
 ### SM-09 No countersinks, no pockets, no recesses in thin sheet
 - Rule: through-cuts only. Use pan or button heads into clinch nuts. A label goes flat on the surface.
 - Number: an M3 90 degree head needs about 1.7 mm of depth: more than a 1.5 mm sheet.
-- Check: `sheet_features.py` (every wide face must be one side of a wall); look.
+- Check: `sheet_features.py` (every wide face must be one side of a wall); `openings.py` (a printed recess carried over as a hole shows as a hole far larger than its part: `openings.md` OP-05); look.
 - Why: the printed concept had pockets, lands and countersinks; each needed a new answer in sheet metal.
 
 ### SM-10 Simple rectangles and symmetric outlines
@@ -136,7 +136,7 @@ Sections waiting for the first parts on a bench are marked **PROVISIONAL**.
   pass or a thread must enter.
 - Number: PROVISIONAL, to be confirmed on the parts: +0.2 mm on the diameter for powder coat. A hole drawn at
   thread + 0.25 mm closes to about thread + 0.1 after the coat; draw about thread + 0.45.
-- Check: the decisions table lists the allowance; look at each cut-out's dimension on the drawing; arrival check.
+- Check: the decisions table lists the allowance; `openings.py` takes it from `[openings] coat` and gives every gap after it (`openings.md` OP-02); look at each cut-out's dimension on the drawing; arrival check.
 - Why: a jack hole drawn without the allowance would need opening by hand.
 
 ### SM-14 The coat is all over: plan the ground bonds another way

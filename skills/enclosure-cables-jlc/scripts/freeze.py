@@ -12,8 +12,10 @@ What it does
                   made it), and the board file that an
                   interface*.json names as `board_file` when it lies inside the project (the board-file checksum row
                   of the interface check needs it)
-         visual   pictures only: out/views/, out/renders/, out/drawings/pages/, out/silk/*.png, out/cables/*.png
-                  (png, jpg, jpeg, gif, webp); no mech.toml, no text
+         visual   pictures only: out/views/, out/renders/, out/drawings/pages/, out/silk/*.png, out/cables/*.png,
+                  the annotated close-ups of every opening (out/openings/annotated/, out/openings/openings_sheet.png)
+                  and the revision pairs (out/compare/) (png, jpg, jpeg, gif, webp); no mech.toml, no text (add
+                  CHANGES.md with --include)
          order    out/upload/ (every file), the field sheets and remarks under orders/ (FIELD_SHEET*, REMARK*) and
                   out/cables/FIELD_SHEET_cables.md
        `--include` adds files of the project by glob (relative to the mech folder, `**` allowed) to any profile.
@@ -126,7 +128,8 @@ def profile_files(job, profile: str, includes: list[str]) -> dict[str, str]:
                  (out, "step/**", ()), (out, "views/**", ()), (out, "renders/**", ()), (out, "drawings/**", ()), (out, "checks/**", ()), (out, "CHECKS.md", ())]
     elif profile == "visual":
         pats += [(out, "views/**", IMAGES), (out, "renders/**", IMAGES), (out, "drawings/pages/**", IMAGES),
-                 (out, "silk/*", IMAGES), (out, "cables/*", IMAGES)]
+                 (out, "silk/*", IMAGES), (out, "cables/*", IMAGES), (out, "openings/annotated/**", IMAGES),
+                 (out, "openings/*", IMAGES), (out, "compare/**", IMAGES)]
     else:
         pats += [(out, "upload/**", ()), (project, "orders/**/FIELD_SHEET*", ()), (project, "orders/**/REMARK*", ()),
                  (out, "cables/FIELD_SHEET_cables.md", ())]

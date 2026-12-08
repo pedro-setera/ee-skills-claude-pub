@@ -16,6 +16,8 @@
 - Drawings, one PDF per part: `out/drawings/` (<n> pages in total, each looked at)
 - Ink sheet and the factory view of the print file: `out/silk/`
 - Cable drawings: `out/cables/drawings/cables_all.pdf`
+- Every opening close up with its part, the gaps on the picture: `out/openings/openings_sheet.png` (table `out/openings/OPENINGS.md`: <N> openings, no failed row)
+- This revision beside the last, from the same cameras: `out/compare/compare_sheet.png` (every difference in `CHANGES.md`)
 
 ## Reviews
 | Review | Reviewer (model, effort) | Findings | Fixed and re-checked | Open |

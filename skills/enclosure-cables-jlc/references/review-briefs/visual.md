@@ -22,6 +22,9 @@ the others of this list with `--include`, and the two texts):
   `[views] hide`): without them the reviewer cannot judge screws, nuts and what is inside.
 - Two short texts only: `PANEL_TEXT.md` (the approved wording per panel, the chosen coat and ink names) and
   `PARTS_SEEN.md` (a plain list of the parts that should be visible, with counts: screws, feet, jacks, vents).
+- When they exist (phase 10; phase 7 when made): every opening's annotated close-up, straight and tilted
+  (`out/openings/annotated/`), the revision pairs (`out/compare/`), and a third short text, `CHANGES.md` (each
+  intended change of this revision, one line).
 
 **Do not pass:** models, STEP files, check reports, drawings' data files, the state file, any conclusion.
 
@@ -42,7 +45,7 @@ black text would have been printed white. Your eyes are the check. You have all 
 Model: <MODEL>. Effort: <EFFORT>. Scope: <SCOPE>.
 
 Inputs
-- Reduced frozen copy, read-only: <FROZEN> (pictures; PANEL_TEXT.md; PARTS_SEEN.md)
+- Reduced frozen copy, read-only: <FROZEN> (pictures; PANEL_TEXT.md; PARTS_SEEN.md; CHANGES.md when given)
 - Report skeleton: <SKILL>/templates/REVIEW_FINDINGS.md
 - Your folder for crops and zooms: <SCRATCH>
 You have no model and no check reports, on purpose. If a picture you need is missing or too coarse, that item is
@@ -58,7 +61,9 @@ Scope checklist  (each item ends PASS, FAIL, UNKNOWN or NOT APPLICABLE, with the
 Box, both stages
 A. Every screw hole: a real screw, the right head, flush or seated; nothing over the hole; a tool can reach it.
 B. Every connector, switch, LED, jack: through its wall, centred in its cut-out, enough thread or body outside,
-   its plug has room; twins look alike.
+   its plug has room; twins look alike. On its close-up the cut-out hugs the part: a hole far larger than the part,
+   a hole shaped like a plug's overmould round a small nose, or a connector set back so a plug can reach it is a
+   blocker.
 C. Every vent group: a complete regular pattern, no hole missing, none cut by an edge, none behind a part.
 D. Feet, frames, soft parts: the right way up, in place, touching what they should.
 E. Parts inside: nothing floating, nothing passing through another part, cables under boards and not across fans.
@@ -82,6 +87,10 @@ M. The factory view: every colour on an INK layer is an ink the factory will pri
 N. Cable drawings: ends named P1, P2; one length with a tolerance; a cavity table for every housing with EMPTY
    positions; a pin-1 mark; an orientation picture for angled plugs; colours in the table match the picture.
 O. Would you be content to hand this to a customer?
+P. Close-ups (when given): the red part outline lies inside the blue hole, and the gaps written on the picture are
+   0.2 to 1.0 mm per side or the picture names a reason; an outline outside the hole is a blocker.
+Q. Revision pairs (when given): every difference between old and new is a line of CHANGES.md; a difference that is
+   not, or a listed change you cannot see, is a finding.
 
 Look at the pictures and report what you saw  (mandatory; it is the whole review)
 - One line per picture: file name and what it shows, also when nothing is wrong.

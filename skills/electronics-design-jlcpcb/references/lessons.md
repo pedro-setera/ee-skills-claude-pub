@@ -425,6 +425,11 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Cost: a layout change and a raised land added to the wall.
 - Check: For every connector that mates through a panel, draw a section with the real mating plug (overmold included), derive the board edge from the maker's edge line and model overhanging flanges. For threaded panel connectors write a thread budget (wall, washer, nut, mating plug) with the maximum panel thickness, and pick round or D-shaped holes from the drawing before the cut-outs freeze.
 
+### A panel cut-out sized to the plug, not to the nose
+- Happened: A printed box had a shallow recess round a USB-C plug's overmould. In the sheet-metal version the recess outline became the through-hole, several millimetres larger than the receptacle's nose on every side, with the receptacle set back behind the outer face so that the plug could reach it. It passed two revisions, every render and every review; nobody compared the hole with the part that goes through it.
+- Cost: sample parts with an oversized cut-out, found by the user.
+- Check: Size each panel hole to the nose or lens that passes it (0.2 to 1.0 mm per side after the coat), bring the connector face flush by the board's position, and pass the companion skill's opening table and close-ups before ordering the board or the box (`references/phases/08-board-definition.md` step 6).
+
 ### Interface numbers typed by hand into the case CAD
 - Happened: Board outline, holes and connector positions were passed to the enclosure model by hand, so a board edit could silently break the wall cut-outs for a connector and a light.
 - Cost: a fit that no check protected.

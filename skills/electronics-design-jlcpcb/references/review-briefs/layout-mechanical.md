@@ -84,7 +84,10 @@ J. Test points and adjustment parts: reachable with the board mounted and the ca
    mounted; parts that will be replaced or adjusted reachable.
 K. Enclosure fit, when <ENCLOSURE> is not "none": the interface file carries the checksums of this board and
    this 3D model; the enclosure side took its numbers only from that file; no interference; holes concentric
-   with the stands; connectors and indicators centred in their openings; heights. If the designer's fit check
+   with the stands; connectors and indicators centred in their openings, each opening sized to the part that passes
+   it (the nose or the lens, not the plug body: 0.2 to 1.0 mm per side after the coat) and each connector face flush
+   with the outer face or just behind it (the companion skill's opening table and close-ups, when there are any);
+   heights. If the designer's fit check
    is FAIL "cannot run" (the project has no CAD fit check), judge the fit from the section views and the
    interface file; what they cannot show stays UNKNOWN. With no enclosure data, list what stays UNKNOWN.
 L. Panel and break-off: bridges away from parts and from edges that must stay clean; what remains after

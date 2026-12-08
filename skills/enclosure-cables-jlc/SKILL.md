@@ -64,7 +64,7 @@ Entry shortcuts: cables only = 0, 1 (short), 5, 9 to 14. A printed box only = 0 
 3. **No number is typed twice.** Board numbers come from `interface.json` with checksums; cable lengths from the model; drawings from the exported STEP; form values from the field sheet.
 4. **One build, nothing stale.** After any change run `scripts/build.py`: it runs the build steps that phase 3 lists in `mech.toml` (STEP, views, renders, drawings, cable drawings, manual pictures) and fails on any file older than its inputs. A generator that is not in that list is a defect: add it. Tell the user exactly where each file is.
 5. **Check what will be uploaded.** Supplier rules are measured on the exported STEP, DXF and PDF, not on design parameters.
-6. **Look at the pictures.** Open every view, render, drawing page, slicer preview and cable drawing and write what you saw: each hole, connector, cut-out, label and vent group, zoomed. Scripts add to looking and never replace it.
+6. **Look at the pictures.** Open every view, render, drawing page, slicer preview and cable drawing and write what you saw: each hole, connector, cut-out, label and vent group, zoomed. Scripts add to looking and never replace it. Every opening also close up with its part in place, and every view of a new revision beside the old one from the same camera (`references/design-rules/openings.md`).
 7. **The designer never reviews its own work.** Reviews are fresh agents with the frozen files (`scripts/freeze.py`: it refuses a stale build) and the brief, no conclusions.
 8. **Every check ends pass, fail, could not run or not applicable, with its proof.** A check that cannot run is never a pass.
 9. **Real parts, read from their makers.** Every bought part is its maker's 3D model or is built from its datasheet drawing; every screw is a real library screw; the maker's assembly and pin-out page is read before parts are stacked. A measurement nobody has is asked from the user with a sketch, never guessed.
@@ -147,6 +147,9 @@ Facts that raise the set (one is enough; unknown counts as yes): for sale or mor
 | "A block will do for this connector." | Get the maker's model. The block hid the collision last time. |
 | "I know how this module stacks." | Read the maker's assembly page first. |
 | "The drawing has the main dimensions." | Every hole and cut-out from a datum, or the supplier asks. Run the drawing-equals-STEP check. |
+| "The cut-out was drawn like this before, and the review accepted it." | Compare it with the part that goes through it: `openings.py`, the close-up, the gap per side. "As before" and "accepted" are not reasons. |
+| "The plug must reach the connector, so the hole must be larger." | Move the board until the connector face is flush; size the hole to the nose. |
+| "The metal box keeps the printed cut-outs." | Positions, yes. Sizes come from the parts again: a printed recess never becomes a hole. |
 | "My own checks pass, so the files are fine." | The independent check on the exported files found several failures the builder's checks missed. |
 | "The cable needs plus or minus 1 mm." | The cable maker's floor is +-5 for every cable type (as read 2026-11): a tighter request is drawn at +-5 or costs a question round. Design the cable to work at +-5, the shortest one still covering the route. |
 | "Each wire gets its own length." | One length per harness: the longest route plus its allowance. |
@@ -170,7 +173,7 @@ Facts that raise the set (one is enough; unknown counts as yes): for sale or mor
 
 - `references/working-rules.md`: conduct in every phase. `references/reviews.md`, `references/review-briefs/`: the review system and ready briefs.
 - `references/phases/`: one file per phase.
-- `references/design-rules/`: `fdm-printing.md`, `sheet-metal.md`, `cnc.md`, `heat-and-air.md`, `shielding-and-ground.md`, `cables.md`, `panel-graphics.md`.
+- `references/design-rules/`: `openings.md`, `fdm-printing.md`, `sheet-metal.md`, `cnc.md`, `heat-and-air.md`, `shielding-and-ground.md`, `cables.md`, `panel-graphics.md`.
 - `references/suppliers/`: `jlccnc-sheet-metal.md`, `jlccnc-cnc.md`, `jlc3dp.md`, `lcsc-cable.md`, `standard-cases.md`, `shipping-and-combine.md`, `order-flow.md`, `after-order.md`. Dated.
 - `references/interface-electronics.md`, `references/tools.md`, `references/lessons.md` (real mistakes, each with the check that prevents it).
 - `templates/`: skeletons for every project document, the seed capability sheets, the example model and cable data.

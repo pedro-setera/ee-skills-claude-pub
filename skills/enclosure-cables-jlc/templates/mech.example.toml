@@ -106,6 +106,27 @@ dims = true
 titles = true
 hide = []                       # solids left out of every view
 skip = []                       # views not made, e.g. ["bottom"]
+closeup_only = []               # solids drawn only in close-ups, e.g. ["plug_*"]: a mated plug or a lens shown in place
+closeup_px = 900                # close-up picture size
+closeup_fov_deg = 25            # the tilted close-up's field of view
+
+[[views.persp]]                 # the second three-quarter view (openings.md OP-07)
+name = "rear_right"
+azimuth_deg = 215
+elevation_deg = 28
+
+[[views.persp]]                 # the inside with the lid off
+name = "inside"
+azimuth_deg = 35
+elevation_deg = 50
+hide = ["lid*"]
+
+# [[views.closeup]]             # a close-up by hand (openings.py writes the list for every sheet opening: --closeups)
+# name = "usb"
+# at = [42.0, 0.0, 15.5]        # the opening's centre on the outer face
+# normal = [0.0, -1.0, 0.0]     # outward; the camera looks along -normal
+# size_mm = 30
+# tilt_deg = 30
 
 [views.colours]                 # "#rrggbb" or a chart name from a capability sheet ([coat_rgb] / [ink_rgb])
 # lid = "#b4b8bc"
@@ -179,6 +200,44 @@ page = "A3"                     # A3 or A4, landscape
 check_tol = 0.05
 tolerances = [ ["Linear, after bending", "+-0.2"] ]     # printed unchanged; write only what the capability sheet states
 notes = []                      # printed numbered and unchanged; no finish or request words here
+
+# ---- openings.py: every opening against the part that goes through it (references/design-rules/openings.md) ---------
+[openings]
+coat = 0.2                      # what the coat takes off a hole's diameter or width (SM-13, PROVISIONAL); 0 = raw parts
+gap_min = 0.2                   # per side, after the coat (clearance fit)
+gap_max = 1.0                   # more needs a written physical reason
+tight = [0.1, 0.2]              # fit = "tight" (a lamp lens + about 0.3): per side as drawn; after the coat >= 0
+frame = 3.0                     # close-up frame = this x the opening's largest size (12 .. 150 mm)
+tilt_deg = 30                   # the second close-up's angle; 0 = none
+
+[openings.part_coat]            # per part, over `coat`
+# bracket = 0.0                 # a raw inner part
+
+[[openings.item]]
+id = "tray:FR-C1"               # <sheet part>:<feature id of sheet_features / the drawing> (or a list of them)
+mates = "USB-C receptacle nose (J3)"
+size = [9.0, 3.3]               # where it passes the sheet: [along the panel's X, along its Y], or one diameter
+from = "receptacle maker's drawing, nose outline"
+
+[[openings.item]]
+id = "tray:FR-H1"
+mates = "3 mm lamp lens (D1)"
+size = 3.0
+fit = "tight"                   # drawn 3.3
+from = "lamp maker's drawing"
+
+[[openings.item]]
+id = ["tray:BT-H1", "tray:BT-H2"]
+mates = "M3 screw shank"
+size = 3.0
+gap = [0.05, 0.5]
+reason = "screw clearance hole, ISO 273 medium, the coat taken off"
+from = "ISO 273"
+
+[[openings.item]]
+id = "tray:BT-PT1"
+mates = "air"                   # a vent: listed, no gap
+from = "vent pattern of the heat table"
 
 # ---- silk_dxf.py, ink_sheet.py ---------------------------------------------------------------------------------
 [silk]

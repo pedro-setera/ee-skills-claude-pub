@@ -1,7 +1,9 @@
-"""Call-outs, motion arrows and a warning frame drawn on a picture, from a small TOML; refuses overlapping call-out boxes.
+"""Call-outs, motion arrows, outlines and a warning frame drawn on a picture, from a small TOML; refuses overlapping call-out boxes.
 
 What it does
     Opens a picture (a `views.py` or `render_blender.py` PNG), reads its camera file (`<stem>.camera.json`, written next to it) and draws:
+      outlines    a polyline through projected points (closed by default), in red, blue, green or any #rrggbb, with an optional small
+                  label next to its first point: the part's outline on a close-up of its opening, drawn UNDER everything else
       call-outs   white box with a dark frame, the first text line in bold, leader lines ending in a dot on every named point
                   (a point is `{mm = [x, y, z]}` in model millimetres, projected with the camera; `{px = [x, y]}` in pixels; or
                   `{frac = [u, v]}` as fractions of the picture); style "threadlocker" adds a blue drop and a blue frame, style "warning"
@@ -9,31 +11,41 @@ What it does
       arrows      orange motion arrows (where a part goes) between two points
       warning     a red frame round given points (or a pixel rectangle) with a red "!" badge: the one thing that goes wrong
       crop        the result is cropped to the drawing plus its call-outs plus a pad
-    Check rows (`<out>/checks/annotate.json`; the output picture is NOT written when one fails, unless --force):
+    Check rows (`<out>/checks/annotate.json`, or `annotate_<folder>.json` with --dest; the output picture is NOT written when one fails,
+    unless --force):
       call-out boxes overlap       no two call-out boxes (placed or automatic) overlap
       box inside the picture       every call-out box lies inside the picture plus the `grow` margin
-      points on the picture        every anchor lies inside the picture (a mm point behind the camera or outside fails)
+      points on the picture        every anchor, arrow end, warning point and outline point lies inside the picture (a mm point behind
+                                   the camera or outside fails)
       camera data                  a mm point needs the camera file ("could not run" without it)
     A call-out without `box` is placed automatically: rings of positions around its anchor, nearest first, the first that overlaps no other
-    box and stays inside the canvas.
+    box, covers no anchor, arrow or outline, and stays inside the canvas.
 
 Why it exists (the real failure, told without names)
     Assembly pictures were annotated by eye, in an image editor; after a model change the dots pointed at empty air and two boxes sat on top
     of each other in the printed manual. Anchors in model millimetres follow the model, and an overlap is a failed row instead of a surprise.
+    Later a connector cut-out of several millimetres larger than its receptacle nose went through two revisions unseen: the outline of
+    the part drawn on the close-up of its opening, with the gap per side written beside it, shows such a gap at a glance.
 
 Usage
-    python -I scripts/annotate.py SPEC.toml [SPEC2.toml ...] [--out DIR] [--force]
-    Importable: annotate(spec_dict, base_dir, out_png) -> (rows, size)
+    python -I scripts/annotate.py SPEC.toml [SPEC2.toml ...] [--out DIR] [--project DIR] [--dest DIR] [--force]
+    --dest DIR   write the pictures to DIR instead of <out>/manual/annotated, and the rows to <out>/checks/annotate_<name of DIR>.json
+                 (so annotating the close-ups does not overwrite the manual's annotate.json); without it nothing changes
+    --force      write the picture even when a row fails
+    Importable: annotate(spec_dict, base_dir, out_png, rows) -> size of the written picture or None
 
 Config (the spec TOML; one picture per file)
     [image]   file = "views/front.png", camera = "views/front.camera.json" (default beside the file), out = "name" (output stem),
               crop = true, pad = 30, grow = [left, top, right, bottom] px of white added round the picture (room for call-outs)
+    [[outline]]  points = [ {mm = [x, y, z]}, ... ] (or px / frac points; at least 2), closed = true, colour = "red" | "blue" | "green" |
+                 "#rrggbb" (default red), width = px (default from the picture width), label = "" (small text next to the first point)
     [[callout]]  text = "Lid|1 pc" (| or newline starts a line), anchors = [ {mm=[x,y,z]}, ... ] (or anchor = {...}), box = {px=[x,y]} | {frac=[u,v]}
                  (the box centre), style = "normal" | "threadlocker" | "warning", size = font px (default from the picture width)
     [[arrow]]    from = {...}, to = {...}, label = "", width = px
     [warning]    points = [ {...}, ... ] (frame round them) or rect = [x0, y0, x1, y1] px, pad = 24, text = "" (adds a warning call-out)
 
-Exit codes: 0 all pictures written and every row passes; 1 a row failed (picture not written unless --force); 2 spec, picture or PIL missing.
+Exit codes: 0 all pictures written and every row passes; 1 a row failed (picture not written unless --force); 2 spec, picture or PIL missing,
+or an [[outline]] is wrong (fewer than 2 points, an unknown key or colour).
 """
 
 from __future__ import annotations
@@ -53,7 +65,21 @@ MUTED = (91, 100, 117)
 ARROW = (232, 89, 12)
 BLUE = (25, 103, 210)
 RED = (201, 42, 42)
+GREEN = (47, 158, 68)
 WHITE = (255, 255, 255)
+OUTLINE_COLOURS = {"red": RED, "blue": BLUE, "green": GREEN}
+OUTLINE_KEYS = ("points", "closed", "colour", "width", "label")
+
+
+def _outline_colour(v, where):
+    """'red' | 'blue' | 'green' | '#rrggbb' -> (r, g, b) 0..255. MechError otherwise."""
+    s = str(v).strip()
+    if s.lower() in OUTLINE_COLOURS:
+        return OUTLINE_COLOURS[s.lower()]
+    h = s[1:] if s.startswith("#") else ""
+    if len(h) == 6 and all(c in "0123456789abcdefABCDEF" for c in h):
+        return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+    raise mc.MechError(f"{where}: colour {v!r} is not red, blue, green or #rrggbb")
 
 
 def _font(size, bold=False):
@@ -173,6 +199,26 @@ def annotate(spec: dict, base_dir: str, out_png: str | None, rows: mc.Rows, forc
             out.append(p)
         return out
 
+    # outlines (the part in place on a close-up): checked first, drawn under everything else
+    outlines = []
+    ol_spec = spec.get("outline", []) or []
+    if not isinstance(ol_spec, list):
+        raise mc.MechError("[outline] must be written as [[outline]] tables (an array)")
+    for k, o in enumerate(ol_spec):
+        where = f"[[outline]] {k + 1}"
+        if not isinstance(o, dict):
+            raise mc.MechError(f"{where}: must be a table")
+        extra = sorted(x for x in o if x not in OUTLINE_KEYS)
+        if extra:
+            raise mc.MechError(f"{where}: unknown key(s) {', '.join(extra)}; the keys are {', '.join(OUTLINE_KEYS)}")
+        pl = o.get("points")
+        if not isinstance(pl, list) or len(pl) < 2 or not all(isinstance(a, dict) for a in pl):
+            raise mc.MechError(f"{where}: points must be a list of at least 2 points ({{mm = [x, y, z]}}, {{px = [x, y]}} or {{frac = [u, v]}})")
+        wd = o.get("width", max(2, round(w0 / 300)))
+        if isinstance(wd, bool) or not isinstance(wd, (int, float)) or not 1 <= wd <= 50:
+            raise mc.MechError(f"{where}: width {wd!r} must be 1 .. 50 px")
+        outlines.append({"pts": pts_of(pl, f"outline {k + 1}"), "col": _outline_colour(o.get("colour", "red"), where), "width": int(round(wd)),
+                         "closed": bool(o.get("closed", True)), "label": str(o.get("label", "") or ""), "what": f"outline {k + 1}"})
     callouts = spec.get("callout", [])
     # first pass: sizes, explicit positions
     items = []
@@ -213,6 +259,11 @@ def annotate(spec: dict, base_dir: str, out_png: str | None, rows: mc.Rows, forc
             continue
         n = max(2, int(math.dist(p, q) // 20))
         avoid += [(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n) for k in range(n + 1)]
+    for o in outlines:                                       # and off the outlines
+        seq = o["pts"] + (o["pts"][:1] if o["closed"] and len(o["pts"]) > 2 else [])
+        for p, q in zip(seq, seq[1:]):
+            n = max(2, int(math.dist(p, q) // 20))
+            avoid += [(p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n) for k in range(n + 1)]
     # automatic positions: rings around the anchor
     for it in items:
         if it["box"]:
@@ -258,6 +309,7 @@ def annotate(spec: dict, base_dir: str, out_png: str | None, rows: mc.Rows, forc
     extra_pts = [(f"arrow {k + 1}", p) for k, a in enumerate(spec.get("arrow", [])) for p in pts_of([a["from"], a["to"]], "arrow")]
     if warn:
         extra_pts += [("warning", p) for p in (pts_of(warn.get("points", []), "warning") if "points" in warn else [])]
+    extra_pts += [(f"{o['what']} point", p) for o in outlines for p in o["pts"]]
     for what, p in extra_pts:
         if not (0 <= p[0] <= W and 0 <= p[1] <= H):
             offpic.append(f"{what} at ({p[0]:.0f}, {p[1]:.0f})")
@@ -265,7 +317,25 @@ def annotate(spec: dict, base_dir: str, out_png: str | None, rows: mc.Rows, forc
     bad = bool(over or outside or offpic)
     if (bad and not force) or could_not:
         return None
-    # draw: warning frame, arrows, call-outs
+    # draw: outlines (under everything), warning frame, arrows, call-outs
+    for o in outlines:
+        seq = o["pts"] + (o["pts"][:1] if o["closed"] and len(o["pts"]) > 2 else [])
+        if len(seq) >= 2:
+            d.line(seq, fill=o["col"], width=o["width"], joint="curve")
+        xs, ys = [p[0] for p in o["pts"]], [p[1] for p in o["pts"]]
+        grow_used((min(xs) - o["width"], min(ys) - o["width"], max(xs) + o["width"], max(ys) + o["width"]))
+        if o["label"] and o["pts"]:
+            # next to the first point, on the side away from the outline's middle (so the label never covers the part)
+            f = _font(max(13, fsize * 0.62), True)
+            x0, y0 = o["pts"][0]
+            sx = -1 if x0 < sum(xs) / len(xs) - 0.5 else 1
+            sy = 1 if y0 > sum(ys) / len(ys) + 0.5 else -1
+            lx, ly = x0 + sx * (o["width"] + 5), y0 + sy * (o["width"] + 5)
+            anc = ("r" if sx < 0 else "l") + ("t" if sy > 0 else "b")
+            bb = d.textbbox((lx, ly), o["label"], font=f, anchor=anc)
+            d.rectangle((bb[0] - 3, bb[1] - 2, bb[2] + 3, bb[3] + 2), fill=WHITE)
+            d.text((lx, ly), o["label"], fill=o["col"], font=f, anchor=anc)
+            grow_used((bb[0] - 3, bb[1] - 2, bb[2] + 3, bb[3] + 2))
     if wr:
         d.rectangle(wr, outline=RED, width=max(4, fsize // 4))
         r = fsize * 0.7
@@ -331,6 +401,13 @@ def run(args) -> int:
     mc.require_module("PIL", "pictures")
     rows = mc.Rows()
     written = []
+    if args.dest:                                         # pictures elsewhere, rows in their own file (the manual's stay as they are)
+        dest = os.path.abspath(args.dest)
+        base = "".join(ch if (ch.isalnum() or ch in "_.-") else "_" for ch in os.path.basename(os.path.normpath(dest))) or "dest"
+        rows_name = f"annotate_{base}.py"
+    else:
+        dest = os.path.join(job.out, "manual", "annotated")
+        rows_name = "annotate.py"
     for sp in args.specs:
         if not os.path.isfile(sp):
             print(f"could not run: spec not found: {sp}", file=sys.stderr)
@@ -340,12 +417,14 @@ def run(args) -> int:
             print(f"could not run: {sp}: no [image] table", file=sys.stderr)
             return 2
         stem = spec["image"].get("out") or os.path.splitext(os.path.basename(spec["image"]["file"]))[0]
-        out_png = os.path.join(job.out, "manual", "annotated", stem + ".png")
+        out_png = os.path.join(dest, stem + ".png")
         size = annotate(spec, os.path.dirname(os.path.abspath(sp)), out_png, rows, force=args.force, name=stem)
         if size:
             written.append(out_png)
             print(f"wrote {out_png} ({size[0]}x{size[1]})")
-    rows.write(job.out, "annotate.py", list(args.specs))
+    path = rows.write(job.out, rows_name, list(args.specs))
+    if args.dest:
+        print(f"rows in {path}")
     rows.print_table(only_bad=True)
     print(rows.headline())
     return rows.exit_code()
@@ -357,6 +436,8 @@ def main(argv=None) -> int:
     ap.add_argument("specs", nargs="+", help="spec TOML files")
     mc.add_std_args(ap)
     ap.add_argument("--force", action="store_true", help="write the picture even when a row fails")
+    ap.add_argument("--dest", help="write the pictures to this folder (default <out>/manual/annotated) and the rows to "
+                                   "<out>/checks/annotate_<folder name>.json")
     args = ap.parse_args(argv)
     try:
         return run(args)

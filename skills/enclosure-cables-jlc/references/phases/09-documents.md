@@ -6,7 +6,7 @@ Generate everything a supplier will see: fully dimensioned drawings from the exp
 
 - Case: `out/step/<part>.step` (phase 8), `DECISIONS.md`, the metal supplier's capability sheet.
 - Cables: `cables/cables.json` with final lengths (phase 5), the cable supplier's capability sheet.
-- `scripts/sheet_features.py`, `silk_dxf.py`, `drawing_book.py`, `drawing_vs_step.py`, `sheet_dfm.py`, `ink_sheet.py`, `catalogue_scan.py`, `cable_drawings.py`, `cable_check.py`, `cable_fieldsheet.py`, `build.py`.
+- `scripts/sheet_features.py`, `openings.py`, `silk_dxf.py`, `drawing_book.py`, `drawing_vs_step.py`, `sheet_dfm.py`, `ink_sheet.py`, `catalogue_scan.py`, `cable_drawings.py`, `cable_check.py`, `cable_fieldsheet.py`, `build.py`.
 - `templates/FIELD_SHEET_enclosure.md`, `templates/REMARK.md`; `references/suppliers/jlccnc-sheet-metal.md`, `lcsc-cable.md`, `order-flow.md`; `references/design-rules/panel-graphics.md`, `cables.md`.
 
 ## Steps
