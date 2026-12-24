@@ -21,7 +21,7 @@ You are watching one order on behalf of the user. Read only. Change nothing on t
    - If the main status changed: update the baseline row (Status, Last change, Checked),
      add a line to "Status changes", and send ONE push notification:
      "<board name>: order <last 4 characters> is now <new status>". Then check that the push was delivered where the tool allows it.
-   - If the page shows a question from the supplier, a deadline, or a placement confirmation request:
+   - If the page shows a question from the supplier, a deadline, or a request to confirm the placement or the production file:
      put it in "Supplier questions" and send ONE push marked "needs you". Do not answer.
 5. Never click confirm, pay, accept, replace or cancel. Never send any message or e-mail from this task:
    messages go out in a session, after the user's go (phase 14). Never change an order.
@@ -37,8 +37,10 @@ You are watching the user's mailbox for supplier mail about open orders. Read on
    Read only those mails. Ignore every other mail and never open attachments from others.
 3. For each such mail: add a line to "Supplier questions" with date, their question and any deadline.
    Prepare a draft answer in <project folder>/out/order/draft_<date>.md using the forms in VENDOR_EMAIL.md.
-   Never send, reply, forward or delete.
-4. If a mail has a deadline within 72 hours, send ONE push marked "needs you" with the deadline.
+   Never send, reply, forward or delete. A mail that asks to confirm the placement or the production file gets no draft:
+   it is answered by a check in a session (phase 14).
+4. If a mail has a deadline within 72 hours, or asks to confirm the placement or the production file, send ONE push marked
+   "needs you" with the deadline, or with "production may be waiting".
 5. If the mailbox is not connected or asks to sign in: say so once and stop.
 6. End with one line: new supplier mails and drafts prepared, or "no new mail".
 ```

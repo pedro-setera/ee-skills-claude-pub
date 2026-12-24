@@ -55,13 +55,14 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 3. Stack and copper.**
 - Set: thickness, outer copper, the published stack (for example JLC04161H-7628 on 4 layers) and the layer order from the fab notes. Impedance control only if the design planned it (`capabilities.md` section 4).
-- Read back: the layer order in the cart. On [ORD3B] and [ORD5] "Specify layer sequence" was set but not kept: on [ORD5] all four layers were read back right before saving, yet the cart showed the field empty and the re-opened form said "No", with "Yes" locked. Do not fight the form. JLCPCB then orders the layers by the file names, and each copper Gerber names its own layer (`TF.FileFunction,Copper,L2,Inr`), so no harm is expected; check the layer order at the production-file confirmation (the form's "Confirm production file").
+- Read back: the layer order in the cart. On [ORD3B] and [ORD5] "Specify layer sequence" was set but not kept: on [ORD5] all four layers were read back right before saving, yet the cart showed the field empty and the re-opened form said "No", with "Yes" locked. Do not fight the form. JLCPCB then orders the layers by the file names, and each copper Gerber names its own layer (`TF.FileFunction,Copper,L2,Inr`), so no harm is expected; check the layer order at the production-file confirmation, which step 5 switches on.
 
 **Step 4. Finish, mask, silk, vias.**
 - Set: ENIG or lead-free HASL (`capabilities.md` section 5); mask and silk colour; via covering as the order form offers it for this layer count on the day (tented or plugged), never untented by accident; with plugged vias, the remark names the via size to plug (`capabilities.md` section 3).
 - Pitfall [ORD4]: "tented" was not offered on 4 layers; "plugged" was free. A coordinate click picked "Untented" by mistake; clicking the element fixed it.
 
 **Step 5. Remaining PCB fields.**
+- Set: **"Confirm production file": Yes on every board with 4 or more layers,** and under it "Do not confirm automatically" [ORD5]. It shows the layer order that will really be built, which the form's own layer field does not secure (step 3). It cost about USD 1 on that order. Set so, production waits until the file is confirmed: tell the user at the hand-over that this e-mail will come and needs an answer the same day (`after-order.md` section 12). On 2 layers it is optional.
 - Set: "Mark on PCB": no mark (the default; JLCPCB ended its order-number mark in May 2026, so the files carry no "JLCJLCJLCJLC": `capabilities.md` section 8), or a 2D barcode only if the user wants traceability; outline tolerance, castellated holes, edge plating, gold fingers (all "No" unless designed).
 
 **Step 6. Read every tick box on the page.**
@@ -69,7 +70,7 @@ Click options by their page element, never by screen coordinates. After each gro
 - Pitfall [ORD4, ORD3B, ORD5]: the assembly terms box ("I agree to the Terms and Conditions of JLCPCB assembly Service" on [ORD3B]) was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
 
 **Step 7. Assembly options.**
-- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); with rails, the rail removal ("Depanel boards & edge rail before delivery": paid, one more build day, `assembly.md` section 4) only as the user chooses; "Confirm parts placement: Yes" (`assembly.md`).
+- Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); with rails, the rail removal ("Depanel boards & edge rail before delivery": paid, one more build day, `assembly.md` section 4) only as the user chooses; "Confirm parts placement: Yes" (`assembly.md`), and where the same second choice stands under it [ORD5], suggest "Do not confirm automatically" to the user: the order then waits instead of being built unchecked.
 - Read back: the class the order landed in (Economic or Standard) and the assembled quantity.
 
 **Step 8. Upload the BOM and the placement file.**
@@ -104,7 +105,7 @@ Click options by their page element, never by screen coordinates. After each gro
 - Set: a generic description with its customs (HS) code, as the form offers [ORD4]. No product or board names. On [ORD5] it was a list with sub-lists, each entry with its HS code, and free text only under "Others".
 
 **Step 15. Save to cart and read the cart.**
-- Read back: layers, quantity, finish, assembly class, assembled quantity, rails or panel, price. Compare the price with the expected range in the checklist; ask before going on if it is outside. An empty layer-sequence field in the cart: step 3.
+- Read back: layers, "Confirm production file" (the cart has dropped a form field before, step 3), quantity, finish, assembly class, assembled quantity, rails or panel, price. Compare the price with the expected range in the checklist; ask before going on if it is outside. An empty layer-sequence field in the cart: step 3.
 
 **Step 16. Coupons.**
 - Read every coupon offered; they may not stack (seen once, 2026-11). Apply the one with the biggest saving and report which; this is no question for the user.
@@ -139,7 +140,7 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 20. Hand-over: stop at the order summary or the payment page.**
 - The button that creates the order ("Submit Order", "Place order"), paid or not, is the user's (`references/working-rules.md` section 3). Where it comes before the payment page, stop at the summary before it.
-- Send the user one message: what is in the order, the total with shipping and taxes, the destination, the payment deadline if a cut-off applies (section 4), the evidence status of the ordering checklist, and what they need to do. Notify by the channel agreed in the state file and check that it arrived.
+- Send the user one message: what is in the order, the total with shipping and taxes, the destination, the payment deadline if a cut-off applies (section 4), the evidence status of the ordering checklist, the e-mails that will come and need an answer (production file, parts placement), and what they need to do. Notify by the channel agreed in the state file and check that it arrived.
 - The user enters the card and pays. If the tool refuses a click before that point (seen once at a sister service, 2026-11: a "Secure Checkout" button), do not work around it: give the user the exact steps (open the cart, choose the saved address, choose the shipping, pay) and the expected total.
 - The checkout does not keep its choices (address, shipping, payment method) between visits [ORD3B]: the user sets them again at checkout, so the message names each one to set.
 

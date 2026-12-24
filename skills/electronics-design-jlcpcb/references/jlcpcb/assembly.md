@@ -105,7 +105,7 @@ Two ways were used:
 ## 10. The parts-placement confirmation option
 
 - The form asks whether to confirm the parts placement. Both orders set **"Confirm parts placement: Yes"** [ORD4, ORD2].
-- After payment, an e-mail asks for the confirmation; the confirmation must be given within 72 hours, or the order goes into production as it is.
+- After payment, an e-mail asks for the confirmation; the confirmation must be given within 72 hours, or the order goes into production as it is; with "Do not confirm automatically" set it waits instead (`after-order.md` section 6).
 - It is the last chance to see JLCPCB's actual placement, including any rotation its engineer changed. Procedure and permissions: `after-order.md` section 6.
 
 ## 11. Attrition

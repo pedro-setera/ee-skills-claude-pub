@@ -14,7 +14,7 @@ Paths that begin with `scripts/`, `templates/` or `references/` are inside this 
 
 ## Steps
 
-**A manufacturer's deadline comes first.** If a placement confirmation or an engineering question is waiting, create a minimal state file (board name, order references, the event and its deadline), skip the rest of this phase, and go straight to the step of `references/phases/14-watch.md` for that event. Finish this phase after it is answered.
+**A manufacturer's deadline comes first.** If a placement confirmation, a production file to confirm or an engineering question is waiting, create a minimal state file (board name, order references, the event and its deadline), skip the rest of this phase, and go straight to the step of `references/phases/14-watch.md` for that event. Finish this phase after it is answered.
 
 1. Look for `hardware/<board>/PROJECT_STATE.md` in the user's project. If several boards exist and the request does not name one, ask which. If the user has no project folder yet, propose one and a short board name (lower case, no spaces) and use them once agreed.
 2. If the state file exists, resume. Do this in order, before any design work:

@@ -14,6 +14,7 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 
 ## 1. Board options
 - [ ] Layers <2>, stack <as the supplier lists it>, thickness <1.6 mm>, copper <1 oz> | seen: <> | proof: <>
+- [ ] "Confirm production file": <Yes, with "Do not confirm automatically" (4 or more layers) | No (2 layers)> | seen: <> | proof: <>
 - [ ] Surface finish <HASL lead-free | ENIG> | seen: <> | proof: <>
 - [ ] Solder mask <colour>, "as per Gerber, no extra expansion" where a web is thin | seen: <> | proof: <>
 - [ ] Via covering as the order form offers it for this layer count on the day (tented or plugged); never untented by accident; no via-in-pad unless stated (thermal vias in exposed pads are the one exception, DFM-40) | seen: <> | proof: <>
@@ -34,7 +35,7 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 - [ ] Parts left unplaced (DNP, hand-fit): <list>; not in BOM or placement file | seen: <> | proof: <>
 - [ ] Every BOM line selected and matched to its LCSC number; each warning's exact reason read: <list> | seen: <> | proof: <>
 - [ ] Extended-part count and fee as expected: <n lines, x> | seen: <> | proof: <>
-- [ ] Placement confirmation option: <yes | no>, wording agreed with the user | seen: <> | proof: <>
+- [ ] Placement confirmation option: <yes, with "Do not confirm automatically" | yes | no>, wording agreed with the user | seen: <> | proof: <>
 - [ ] Remark to the supplier: <two or three plain lines, nothing that contradicts a form field> | seen: <> | proof: <>
 - [ ] Process limits of the parts where they matter (phase 12 step 3b): <none | U1 moisture level covered by the assembler's process as read on <date>; X-ray ordered for U2; J3 hand-fit, not reflow-rated> | seen: <> | proof: <>
 - [ ] Question to the supplier before the order (phase 12 step 5b): <none | the one question; answer, scope and date in ORDER_LOG.md> | seen: <> | proof: <>
@@ -62,4 +63,5 @@ Open the supplier's preview. Zoom each part, save a crop in which its mark can b
 
 ## 5. After payment (agent, in the same session)
 - [ ] Status verified on the order page; order reference and landed total written to ORDER_LOG and PROJECT_STATE
+- [ ] User told which e-mails will need an answer: <production file (production waits for it); placement confirmation; or none>
 - [ ] Watch offered; started on the user's yes, or declined (see WATCH_PROMPT)

@@ -43,6 +43,11 @@ Every instruction given outside the form fields (order remark, reply, ticket), s
 |---|---|---|---|---|
 | <date> | <all polarised parts> | <`out/order/crops/`> | "<quote>", <date> | <proof screenshot path> |
 
+## Production-file confirmation (4 or more layers)
+| Date | File checksum | Layers compared | Pictures saved | Permission wording and date | Status after |
+|---|---|---|---|---|---|
+| <date> | <SHA-256> | <tl, l2, l3, bl, masks, silk, holes, outline> | <`out/order/production_file/`> | "<quote>", <date> | <proof screenshot path> |
+
 ## Landed cost
 | Item | Estimate | Actual | Note |
 |---|---|---|---|

@@ -19,7 +19,7 @@ Boards rarely fail for clever reasons. They fail because two signals shared a ne
 
 Paths in this skill that begin with `scripts/`, `templates/` or `references/` are inside this skill's own folder, not in the user's project. Call scripts by their full path. Paths such as `hardware/<board>/...` are in the user's project; if the user has no project folder yet, propose one and a short board name.
 
-0. **A manufacturer's deadline comes first.** If the user brings a placement confirmation or an engineering question that is waiting, read the state file, or create a minimal one, and go straight to that step of `references/phases/14-watch.md`; do the rest of this list afterwards.
+0. **A manufacturer's deadline comes first.** If the user brings a placement confirmation, a production file to confirm or an engineering question that is waiting, read the state file, or create a minimal one, and go straight to that step of `references/phases/14-watch.md`; do the rest of this list afterwards.
 1. **Find the project state file** `hardware/<board>/PROJECT_STATE.md` in the user's project. If it exists, read it, check that the files it lists still match their checksums, and continue at its "Next action". If it does not, read `references/phases/00-start.md` and create it. The state file is what lets a long project survive a lost context; a session that works without it repeats old mistakes.
 2. **Read `references/working-rules.md`** once per session. It holds how to talk to the user, what is never done without them, and how agents, downloads and files are handled.
 3. **Run the environment check** (`python -I <this skill's folder>/scripts/env_check.py`) and note what is missing. Ask before installing anything.

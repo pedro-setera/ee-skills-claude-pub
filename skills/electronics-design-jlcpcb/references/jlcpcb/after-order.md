@@ -2,7 +2,7 @@
 
 What happens between payment and shipping: order states, engineering questions, the 72-hour placement confirmation, holds, support, timing, and what can no longer change. Read at phase 14.
 
-Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before relying on any number, option name or fee.
+Facts here were read or observed in 2026-11 and, where marked [ORD5] or [HELP], in 2026-12. Re-read the live JLCPCB page before relying on any number, option name or fee.
 
 ## Contents
 1. Sources
@@ -16,6 +16,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 9. Typical days between steps
 10. What cannot be changed after the order
 11. Not recorded here
+12. The production-file confirmation
 
 ## 1. Sources
 
@@ -24,6 +25,8 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[ENG]** the assembler's engineering e-mails on those orders.
 - **[CONF]** the placement confirmations of both orders.
 - **[SUP]** the support form and live chat, the same weeks.
+- **[ORD5]** a 4-layer assembled order of another project, 2026-12, as it stood when it was paid.
+- **[HELP]** JLCPCB's help page named in section 12.
 - **[SIS]** cable and CNC orders at sister services in the same month.
 
 ## 2. Order states seen and what each means
@@ -34,7 +37,8 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 | "In Production" | [ORD4], [ORD2] | batch accepted; data preparation may still be open | do not read it as "all settled" |
 | "Data Preparation", "Advanced option review" | [ORD4], sub-steps | engineers prepare the assembly; questions come from here | answer e-mails within hours |
 | On hold, waiting for clarification | [ORD4] | the customer's instructions conflict or are missing | one clear answer, ask for release (section 7) |
-| Placement confirmation pending (e-mail) | [ORD4], [ORD2] | 72-hour clock running | check and confirm (section 6) |
+| Placement confirmation pending (e-mail) | [ORD4], [ORD2] | 72-hour clock running, or standing still when "Do not confirm automatically" was set | check and confirm (section 6) |
+| Production file waiting for the customer (e-mail, and a button in the order history) | [HELP] | production waits, if "Do not confirm automatically" was set | check and confirm (section 12) |
 | "Completed", then "In Production" | [CONF] | placement confirmed, production continues | screenshot as proof |
 | "Shipped" | [ORD2] | handed to a courier (here a local courier to the collection warehouse) | update the shipping plan |
 
@@ -73,6 +77,7 @@ How to answer:
 ## 6. The parts-placement confirmation (72 hours)
 
 **The e-mail:** "Please confirm parts placement". Confirm within 72 hours, or the order goes into production as it is [CONF]. It came between 1 and 4 days after payment on the two orders. Check the inbox and the order page daily after payment.
+- On [ORD5] the form had a second choice under the option, "Do not confirm automatically". With it nothing goes on by itself: the order page says "please confirm part placement promptly. Otherwise, your order cannot enter production."
 
 **How to check** (the method used on both orders):
 1. Open the order page and its placement viewer. How to look at parts without moving one: `order-flow.md` section 6 (its arrow buttons MOVE the selected part). It was written from the order form's viewer; read the tooltips here first.
@@ -131,3 +136,23 @@ How to answer:
 - Whether the 72-hour window counts working days or calendar hours, and what happens on weekends.
 - Whether a remark on the confirm page is acted on before production.
 - Support chat opening hours.
+
+## 12. The production-file confirmation
+
+The option is set in the order form (`order-flow.md` step 5). JLCPCB's engineers turn the uploaded Gerbers into their own production file, and this is the look at what they will really build. Source: JLCPCB's help page "How to confirm the production file?" (read 2026-12) [HELP]. The check below was tried on a 4-layer Gerber set of our own, renamed as JLCPCB names its layers, but not yet on a file from JLCPCB: correct this section after the first one.
+
+- **The clock:** an e-mail asks for the confirmation after payment. With "Do not confirm automatically" set, production waits for it, so check it the day it arrives. When it is not known what was set (an order placed outside this skill), treat it as a running clock: the board may go into production unchecked. The help page names no time limit; read the words beside the option when you set it.
+- **Never confirm from the pictures on the page.** JLCPCB itself warns that they are for reference only. The file has to be downloaded and opened.
+- **Get the file:** in the order history the button "confirm production file" opens a page with "download production file". The agent does not click a download (`references/working-rules.md` section 7): the user clicks it and says where it was saved. Copy the zip into `out/order/production_file/` and record its checksum.
+- **What the zip holds:** `yg` is the file that was uploaded, `ok` is the engineers' production file, `info` can be ignored. In `ok`: `tl` top copper, `l2`, `l3` and so on the inner copper, `bl` bottom copper, `to` and `bo` silkscreen, `ts` and `bs` solder mask, `drl` drills, `ko` outline, `sk` filled vias, `vcut` V-cuts. Its ddw and tgz files are not needed.
+- **Draw it with the skill's own script.** `scripts/review_images.py` does not know these short names, so work on a copy: put the layer files of `ok` into a new folder and add an ending to each, keeping its own name in front: `tl.gtl`, `l2.g2`, `l3.g3`, `bl.gbl`, `ts.gts`, `bs.gbs`, `to.gto`, `bo.gbo`, `ko.gko`, `drl.drl`; copy `sk` and `vcut` as they are, the script draws them as "other". Two inner layers with the same front name would share one picture, and one layer would go missing unseen. Then run `python -I scripts/review_images.py --gerbers <that folder> --out out/order/production_file/img_ok`, and on the frozen Gerbers with `--out out/order/production_file/img_source`. Always two output folders: the script first deletes its earlier pictures in the folder it is given, and many names are the same in both runs. A layer the script lists as not drawn is not checked.
+
+**Check `ok` against the frozen Gerbers,** each layer's picture beside the picture of its own source:
+1. **Layer order:** `tl`, `l2`, `l3`, `bl` are F_Cu, In1_Cu, In2_Cu, B_Cu. For each layer name one feature that no other layer has (a pour's edge, a track, a gap) and find it there. On the usual 4 layers both inner ones are ground planes and nearly alike: put the two source pictures side by side first and look for the place where they differ. If there is none, write "L2 and L3 are the same; a swap could not be seen and would change nothing", never a plain pass.
+2. No layer is missing, mirrored or turned; the outline, the cut-outs and the slots are the board's.
+3. Every hole is there and none was added: position, size and count; tooling holes are as ordered. Where the file does not show which holes are plated, tell the user that the plating was not checked.
+4. The mask openings and the silkscreen are the board's; no order number or other text was added. Silkscreen cut away over a mask opening is normal, says JLCPCB's help page "Step-by-Step Ordering Guide" (read 2026-12).
+5. Vias are plugged or covered as ordered: plugged ones stand in `sk`.
+- Slightly larger drills or wider lines are the usual allowance for plating and etching (general practice; the help page does not list what JLCPCB changes, nor how plated and non-plated holes are told apart in `drl`). A change of position, connection or layer is a stop.
+
+**Everything right:** with the user's go, once per order, click "Yes, please proceed to production" and save a screenshot of the new status. **Anything wrong:** the button "not good, modification needed" takes a remark that says where to change; the remark is a message to the supplier, so the user sees it first. Support then e-mails the corrected file: check all of it again. It needs a new go from the user, who also sees the text of the e-mail that confirms it.

@@ -2,7 +2,7 @@
 
 Watch the order and the mailbox until the boards ship, answer the manufacturer fast and exactly, and treat the placement confirmation as a real check.
 
-A pending placement confirmation or engineering question starts at once at its own step (6 or 7), after the intake below when the order was placed outside this skill; the baseline and the watch offers (steps 1 to 4) follow afterwards.
+A pending placement confirmation, production-file confirmation or engineering question starts at once at its own step (6, 6b or 7), after the intake below when the order was placed outside this skill; the baseline and the watch offers (steps 1 to 4) follow afterwards.
 
 ## Inputs
 
@@ -18,17 +18,18 @@ A pending placement confirmation or engineering question starts at once at its o
 **An order placed outside this skill** (`references/existing-designs.md` section 4): ask the user for the exact BOM, placement file and Gerbers that were uploaded, from their own copy (the order page offers them only as browser downloads, which this skill does not click), and a polarity reference (the assembly drawing or the board file). Copy them into the project and record their checksums. Without them "right part, right polarity" is UNKNOWN: do not click confirm; report what the viewer shows, with the crops, and the user confirms.
 
 1. **Take a baseline.** Open every order page and fill the baseline table of `ORDER_LOG.md`: order, status as the page words it, ships to, last change. The scheduled task reads and updates this table, so it is the one baseline (`scripts/status_diff.py` only helps a check by hand). From now on report only changes; when nothing changed, say nothing.
-2. **Offer the watch** (next section). The order check runs every 4 hours as a scheduled task whose text is `templates/WATCH_PROMPT.md`; it sends one push when the main status changes, and ends by itself. The interval is hours, never minutes, and each check loads each order page once. Human pace: one session, no bursts, stop at the first refusal (`references/working-rules.md` section 8). If the browser is not connected or the user is signed out, it says so once and stops; it never tries to sign in. Run it once by hand and show the user the result. Pause it while a session works on the same site (another order, step 6, step 11) and resume it afterwards: one session on a supplier's site at a time.
+2. **Offer the watch** (next section). The order check runs every 4 hours as a scheduled task whose text is `templates/WATCH_PROMPT.md`; it sends one push when the main status changes, and ends by itself. The interval is hours, never minutes, and each check loads each order page once. Human pace: one session, no bursts, stop at the first refusal (`references/working-rules.md` section 8). If the browser is not connected or the user is signed out, it says so once and stops; it never tries to sign in. Run it once by hand and show the user the result. Pause it while a session works on the same site (another order, step 6, step 6b, step 11) and resume it afterwards: one session on a supplier's site at a time.
 3. **Offer the mailbox check, opt-in, hourly.** It reads only the manufacturer's mails about the open orders, prepares drafts and never sends. Anything with a deadline gets a push.
 4. **Check that each push arrived,** where the tool shows delivery. "Sent" is not "delivered": a channel once failed silently.
 5. **Know the rhythm, and promise nothing.** As seen on recent orders (dated in `references/jlcpcb/after-order.md`, section 9): the first engineering question and the placement confirmation request came between the day of payment and 4 days after; plan 3 to 4 days from payment to settled production of assembled boards. "In production" may at first mean only that the order was accepted while the data is still being prepared. Each question round costs about a working day in the manufacturer's time zone. Pass their own time statements on as "the manufacturer says", never as a date.
-6. **Confirm the parts placement as a full check.** When the request arrives, a clock runs (72 hours as read in 2026-11; after that the order is built as it is). Start at once, in a session the user can follow. Without a browser tool: ask the user for a screenshot of each strip of the preview, check them the same way against the files, and the user clicks to confirm.
+6. **Confirm the parts placement as a full check.** When the request arrives, a clock runs (72 hours as read in 2026-11; after that the order is built as it is, or, when "Do not confirm automatically" was set, it stands still until somebody confirms). Start at once, in a session the user can follow. Without a browser tool: ask the user for a screenshot of each strip of the preview, check them the same way against the files, and the user clicks to confirm.
    - Ask permission to click confirm once per order, with written pass conditions: every part is the right one in the right place; every pin 1 and polarity is right; every DNP and hand-fit part is unplaced; nothing is missing or extra; every change by the assembler is harmless. Otherwise you report and do not click. You accept nothing else on that page: no terms, no payment, no options.
    - Before the viewer opens, read `references/jlcpcb/order-flow.md` section 6: arrow buttons in it move parts, and a part is brought into view by clicking its row.
    - Work in this order: the overview; every strip of the top side; every strip of the bottom side; the 3D view. For each part: designator, LCSC number, position, pin 1, polarity. Save a crop per strip and say where you are.
    - Open the list of items the assembler revised. An IC turned by 90 degrees to fit their library is normal; verify that pin 1 still lands on pad 1 of the footprint.
    - Do not assume that an e-mailed instruction reached the placement team. Look for its effect in the viewer.
    - All conditions met and permission given: click confirm, take a screenshot of the new status as proof, record both. Otherwise send the user the crops and a short draft message.
+6b. **Confirm the production file** when it was ordered (every board with 4 or more layers). Production waits for it only if "Do not confirm automatically" was set; when that is not known, treat it as a running clock. Check it the day the e-mail comes, as `references/jlcpcb/after-order.md` section 12 says. The user clicks the download; you draw every layer with `scripts/review_images.py` as that section says, compare it with the frozen Gerbers, the layer order first, and report with a picture per layer. Never confirm from the pictures on the page. The click on "Yes, please proceed to production" needs the user's go; a corrected file needs a new one.
 7. **Answer engineering questions the same day.** To the user: three or four lines (what they ask, why, what follows from each option), one recommendation with its reason, a ready draft from `templates/VENDOR_EMAIL.md`, and one yes or no. In the draft, name every designator and both LCSC numbers when a part changes, and say what stays as it is ("leave only R`<n>` unfitted; all other designators of that line are assembled as usual"). Answer only what was asked, in the same thread.
 8. **Nothing goes out without the user's go.** You draft. The message is sent by the user, or by you only after the user's go on that exact text (status nudges: step 11). Afterwards check that it is in the sent folder and list every deviation from the approved text.
 9. **When a decision changes, withdraw the old instruction in the same thread, at once and in plain words.** Two instructions that contradict each other put an order on hold for a day. If the user prefers to leave the old one standing, say that this risk exists. For an order on hold, one short message is enough: the decision, and "please release the order to production".
@@ -49,7 +50,7 @@ A pending placement confirmation or engineering question starts at once at its o
 - Shall I also check your mailbox every hour for the manufacturer's mails and prepare draft answers (never sent)?
   - Suggested: yes.
   - Why: the placement confirmation has a 72-hour clock, and each late answer costs a working day.
-- May I click Confirm on the placement page if every one of these conditions holds: `<the pass conditions>`?
+- May I click Confirm on the placement page, and on the production file, if every one of these conditions holds: `<the pass conditions of each>`?
   - Suggested: yes.
   - Why: the clock runs; I keep a crop of every strip and a screenshot of the result.
 - For this order, may I send short, polite status nudges in your name when the manufacturer is past its own stated time?
@@ -64,6 +65,7 @@ A pending placement confirmation or engineering question starts at once at its o
 - [ ] The baseline table exists, and each later report lists only differences. Evidence: the baseline and status-change tables of `ORDER_LOG.md`.
 - [ ] Each push has delivery evidence, or the note that this tool cannot show delivery. Evidence: the note column of the status-change table.
 - [ ] The placement confirmation was a full check with permission and proof. Evidence: a crop per strip of both sides in `out/order/crops/`, the revised-items list with the pad check of each, the user's words, the proof screenshot.
+- [ ] The production file, when ordered, was compared layer by layer with the frozen Gerbers before it was confirmed. Evidence: a picture per layer in `out/order/production_file/`, the user's words, the proof screenshot.
 - [ ] Each supplier message has its draft, the user's go, the sent copy and the list of deviations. Evidence: the question table of `ORDER_LOG.md`, the drafts in `out/order/`.
 - [ ] No two active instructions to the supplier contradict each other. Evidence: the list of instructions, each marked active or withdrawn.
 - [ ] `ORDER_LOG.md` has the timeline and the lessons section. Evidence: the file.
@@ -71,8 +73,8 @@ A pending placement confirmation or engineering question starts at once at its o
 
 ## Outputs
 
-- `ORDER_LOG.md`: baseline, status changes, questions and answers, placement confirmation, landed cost, delivery, lessons
-- `out/order/`: drafts, pictures for messages; `out/order/crops/`: the placement crops and the proof screenshot
+- `ORDER_LOG.md`: baseline, status changes, questions and answers, placement and production-file confirmation, landed cost, delivery, lessons
+- `out/order/`: drafts, pictures for messages; `out/order/crops/`: the placement crops and the proof screenshot; `out/order/production_file/`: JLCPCB's file and its pictures
 - `PROJECT_STATE.md`: order status, standing permissions, next action phase 15
 
 ## Lessons behind this phase
