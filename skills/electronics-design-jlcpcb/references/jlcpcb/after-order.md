@@ -75,7 +75,7 @@ How to answer:
 **The e-mail:** "Please confirm parts placement". Confirm within 72 hours, or the order goes into production as it is [CONF]. It came between 1 and 4 days after payment on the two orders. Check the inbox and the order page daily after payment.
 
 **How to check** (the method used on both orders):
-1. Open the order page and its placement viewer.
+1. Open the order page and its placement viewer. How to look at parts without moving one: `order-flow.md` section 6 (its arrow buttons MOVE the selected part). It was written from the order form's viewer; read the tooltips here first.
 2. Overview of the whole board first; then systematic strips of the top side, then the bottom side, then the 3D view.
 3. For every part: designator, LCSC code and position against the BOM and placement file; pin 1 or polarity of every IC, diode, LED, polarised capacitor, transistor and connector against the silkscreen mark.
 4. DNP parts show as bare pads; hand-fit parts are absent; nothing is missing or extra.

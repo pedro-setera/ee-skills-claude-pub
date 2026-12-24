@@ -133,6 +133,6 @@ Every script: `python -I scripts/<name>.py --help`; exit code 0 only on pass, 1 
 
 **ngspice.** Runs from the command line and in parallel; each run needs a private temporary folder. Check convergence before using any number. Maker models are often encrypted for one vendor's simulator: then build a behavioural model from the datasheet, calibrate it on a published measurement, and say so in the results.
 
-**Browser extension.** Use supplier sites at a human pace: one session, seconds between page loads, stop at the first refusal (`references/working-rules.md` section 8). The user signs in; the agent never types a password. After a restart of the user's machine the extension may need to be reconnected by the user. Click by element reference, not by screen coordinates. Never click a download.
+**Browser extension.** Use supplier sites at a human pace: one session, seconds between page loads, stop at the first refusal (`references/working-rules.md` section 8). The user signs in; the agent never types a password. After a restart of the user's machine the extension may need to be reconnected by the user. Click by element reference, not by screen coordinates. Never click a download. A JavaScript result was cut at 1,000 characters per string (seen 2026-12): return an array of short strings. JLCPCB's placement viewer has its own rules: `references/jlcpcb/order-flow.md` section 6.
 
 **Notifications.** After sending one, confirm delivery where the tool allows it. A silent failure of the channel looks the same as "nothing happened".

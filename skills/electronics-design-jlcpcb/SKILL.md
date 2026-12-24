@@ -164,6 +164,7 @@ The rules, finding format, severities and release states are in `references/revi
 | "I will just adjust the limit so the test passes." | The limit was the requirement. Change the design or ask for a named deviation. |
 | "This value can share the BOM line with the others." | If it may ever change, it gets its own line. A shared line cannot be split after the order. |
 | "A generic rotation table is good enough." | Derive each rotation from JLCPCB's own footprint and check the preview. |
+| "The arrows will pan the placement viewer." | They MOVE the selected part. Click its row in the parts list instead (`references/jlcpcb/order-flow.md` section 6). |
 | "The outline is nearly settled; I can start routing." | Freeze phase 8 first. |
 | "I will ask the supplier these eight questions." | Assume the conservative side and submit. Only one fact that decides whether the board can be built, with no conservative way round it, earns one question, with the user's yes. |
 | "The checkout button is right there." | Payment and consent are the user's. Stop. |

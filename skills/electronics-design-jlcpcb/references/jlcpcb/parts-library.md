@@ -29,7 +29,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 ## 2. Basic, preferred and extended parts
 
 - The parts data gives each part a library type. Type "base" is a **basic** part; any other type is **extended**; an extended part with the preferred flag set is a **preferred** part [API].
-- An extended part costs a fee per part type, once per order: about USD 3 each in 2026-11. On a 5-sample estimate, the extended-type fees were about 40 % of the total (seen once, 2026-11). Whether preferred parts pay that fee: not recorded; read the live page.
+- An extended part costs a fee per part type, once per order: about USD 3 each in 2026-11. On a 5-sample estimate, the extended-type fees were about 40 % of the total (seen once, 2026-11). Preferred parts paid no such fee on one order of 2026-12 (Economic class), although the BOM page labels them "Extended" too: more lines were labelled than charged.
 - **Basic first.** For every line, look for a basic part that meets the requirement before accepting an extended one. A reviewer queried the parts data and found a basic +/-0.5 % shunt reference where the design text said no basic one existed: no fee, and a tighter trip point [REV].
 - Justify each remaining extended line against its fee in the BOM: the function needs it and no basic equivalent exists, or it can be left unfitted (DNP) in the first samples. Quality first, then cost (`references/working-rules.md` section 11): a basic part replaces an extended one only when it is equally good and dependable, and never replaces a well-known part for a critical job (`phases/03-parts.md`).
 
@@ -127,7 +127,7 @@ Source: [DER] and [REV], 2026-11. A 2-layer part's X position was also off by th
 
 ## 11. Not recorded here
 
-- Whether preferred parts pay the extended-part fee; the current fee per extended type.
+- The current fee per extended type; whether preferred parts are free of it in the Standard class too.
 - How life-cycle status is encoded in the parts data.
 - The value of LCSC's small-order handling-fee threshold, and whether it is per line or per cart.
 - Rate limits of either data service.

@@ -25,7 +25,7 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 - [ ] Edge Rail/Fiducials: <Added by JLCPCB | Added by Customer | not shown (Economic, single boards)>; rail sides in the assembly remark | seen: <> | proof: <>
 - [ ] Remarks: PCB remark <= 200 characters; assembly remark in its own field; counted | seen: <> | proof: <>
 - [ ] Plugged vias: the via size to plug named in the remark (none closer than 0.35 mm to a pad opening) | seen: <> | proof: <>
-- [ ] No default box left ticked that we did not choose (read every one) | seen: <> | proof: <>
+- [ ] No default box left ticked that we did not choose (read every one); a terms or consent box that arrived ticked is not touched, and the user was told | seen: <> | proof: <>
 
 ## 2. Assembly options
 - [ ] Side(s): <top only> | seen: <> | proof: <>
@@ -40,13 +40,15 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 - [ ] Question to the supplier before the order (phase 12 step 5b): <none | the one question; answer, scope and date in ORDER_LOG.md> | seen: <> | proof: <>
 
 ## 3. Placement preview, every polarised part
-Open the supplier's preview. Zoom each part, save a crop, compare to the silkscreen mark (or the user's assembly drawing). For production files brought with no board, every rotation is UNKNOWN until it is seen right here; a wrong one goes back to phase 12.
+Open the supplier's preview. Zoom each part, save a crop in which its mark can be read (neighbours may share one), compare to the silkscreen mark (or the user's assembly drawing). For production files brought with no board, every rotation is UNKNOWN until it is seen right here; a wrong one goes back to phase 12.
+- [ ] `references/jlcpcb/order-flow.md` section 6 read before the viewer opened (its arrow buttons MOVE parts); undo arrow grey at the start | seen: <grey> | proof: <crop>
 - [ ] <Diodes and LEDs: cathode on the silk bar> (<D1 to D4>) | seen: <> | proof: <crop>
 - [ ] <Electrolytic or tantalum capacitors: + on the silk +> (<C5>) | seen: <> | proof: <crop>
 - [ ] <Transistors and SOT packages: pin 1 on the pin-1 mark> (<Q1, U3>) | seen: <> | proof: <crop>
 - [ ] <ICs: dot on the pin-1 mark> (<U1, U2>) | seen: <> | proof: <crop>
 - [ ] <Connectors: mouth toward the edge, pin 1 square pad> (<J1, J2>) | seen: <> | proof: <crop>
 - [ ] Bottom side (two-sided assembly; else "not applicable: one side"): convention confirmed in the preview-only upload before gate 2, recorded for this bottom side (`[[rotations.bottom_side_confirmed]]`) | seen: <date> | proof: <crop>
+- [ ] Undo arrow still grey at the end: no part was moved or turned | seen: <grey> | proof: <crop>
 
 ## 4. Before paying
 - [ ] Stock re-checked the same day for <5> boards plus the supplier's attrition: all lines in stock | seen: <date, time> | proof: <`out/BOM_STOCK_CHECK.md`>
@@ -55,7 +57,7 @@ Open the supplier's preview. Zoom each part, save a crop, compare to the silkscr
 - [ ] Production files are newer than the board and unchanged since the supplier-rules review | seen: <> | proof: <>
 - [ ] Programmable part (phase 12 step 6b): <programming and debug access on the board; bring-up image <file | owner, date> | not applicable: no programmable part> | seen: <> | proof: <>
 - [ ] Cost in the cart matches the estimate: <x> vs <y> (difference explained) | seen: <> | proof: <>
-- [ ] Coupon with the biggest saving applied and reported (coupons may not stack); shipping method chosen and address checked by the user | seen: <> | proof: <>
+- [ ] Coupon with the biggest saving applied and reported, or, when the page shows no field for it, collected and named in the hand-over (coupons may not stack); shipping method chosen and address checked by the user | seen: <> | proof: <>
 - [ ] Shipping plan: this order ships <together with | apart from> others; combine rules read | seen: <> | proof: <>
 
 ## 5. After payment (agent, in the same session)

@@ -149,7 +149,7 @@ The cost model, from the 5-sample estimate:
 ## 13. Not recorded here
 
 - The full list of what forces Standard assembly; two-sided assembly rules and prices.
-- Current setup, stencil, joint and extended-part fees; whether preferred parts pay the extended-part fee.
+- Current setup, stencil, joint and extended-part fees (preferred parts: `parts-library.md` section 2).
 - Maximum part height (board and panel sizes: section 2).
 - Whether JLCPCB returns or keeps leftover parts; options for consigned (customer-supplied) parts.
 - Depanelling prices other than the one seen (section 4); conformal coating; test options (X-ray: section 12).

@@ -675,6 +675,11 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Cost: scrapped boards whenever the preview is skipped.
 - Check: Zoom strip by strip through the placement preview, top and bottom, for every IC, diode, LED, polarised capacitor, transistor and connector against its silk mark, and save the crops.
 
+### Parts at risk from the placement viewer's arrows
+- Happened: On several boards the agent looked for a pan tool in the placement viewer and clicked its arrow buttons, which move the selected part, or dragged in the 3D view and lost the flat view.
+- Cost: time on every project, and the risk of a part ordered in the wrong place.
+- Check: Read `references/jlcpcb/order-flow.md` section 6 before opening the viewer. Bring a part into view by clicking its row in the parts list, never drag, and save a crop of the undo arrow, still grey, at the end.
+
 ### Consent boxes and the checkout button
 - Happened: The assembly terms box was already ticked by default, a compliance statement box had to be ticked to submit a cable order, and a safety block refused the agent's click on checkout at another shop.
 - Cost: none, because nobody worked around them.
@@ -688,7 +693,7 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 ### Coupons, fees and duty terms not compared
 - Happened: Two coupons did not stack, the preselected payment method carried a small fee that a card avoided, and the shipping options differed in whether import VAT and duties were prepaid.
 - Cost: small overpayments and a later duty bill.
-- Check: Compare coupons, payment fees and the own-freight-account option, and present shipping as a table (days, price, duty terms) with one recommendation, preferring duties included (IOSS in the EU).
+- Check: Compare coupons, payment fees and the own-freight-account option, and present shipping as a table (days, price, duty terms) with one recommendation, preferring everything prepaid (in the EU that is DDP; IOSS leaves the customs duty and a handling fee for the door since 2026: `references/jlcpcb/order-flow.md` step 17).
 
 ### Cut-off time and status after payment
 - Happened: Paying before the fab's daily cut-off decided whether production started the same day, and after payment an automatic "payment failed" mail arrived before the payment was confirmed.

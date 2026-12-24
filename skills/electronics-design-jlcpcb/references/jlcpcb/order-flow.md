@@ -1,8 +1,8 @@
 # JLCPCB order flow
 
-The order for PCBs with assembly on JLCPCB's site, step by step as it went on two real orders, with what to set, what to read back and the pitfalls met: read at phase 13.
+The order for PCBs with assembly on JLCPCB's site, step by step as it went on real orders, with what to set, what to read back and the pitfalls met: read at phase 13.
 
-Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before relying on any number, option name or fee.
+Facts here were read or observed in 2026-11 and, where marked [ORD5], in 2026-12. Re-read the live JLCPCB page before relying on any number, option name or fee.
 
 ## Contents
 1. Sources
@@ -10,6 +10,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 3. The steps (1 to 21)
 4. Daily cut-off and review before payment
 5. What the agent never does here
+6. Working the placement viewer: how to look at the parts without moving one
 
 ## 1. Sources
 
@@ -18,6 +19,7 @@ Facts here were read or observed in 2026-11. Re-read the live JLCPCB page before
 - **[SIS]** a cable order and a CNC order at sister services in the same month, where the step is the same.
 - **[ORD3]** a 4-layer board of another project, 5 boards, Economic assembly, single boards, 2026-11.
 - **[ORD3B]** a 4-layer board, 5 PCBs, 2 assembled, Economic assembly, single boards, 2026-11: form, BOM page and cart filled up to the last checkout step.
+- **[ORD5]** a 4-layer board of another project, 5 boards, Economic assembly, about 100 parts on the top side, 2026-12: form, BOM page, placement viewer and checkout up to the "Submit Order" button.
 
 Option names are the ones seen then. The form changes: read every label on the day and write the value you set into the ordering checklist.
 
@@ -53,7 +55,7 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 3. Stack and copper.**
 - Set: thickness, outer copper, the published stack (for example JLC04161H-7628 on 4 layers) and the layer order from the fab notes. Impedance control only if the design planned it (`capabilities.md` section 4).
-- Read back: the layer order in the cart. On [ORD3B] "Specify layer sequence" was set but not kept (the cart showed it empty); JLCPCB then orders the layers by the file names, so check the layer order at the production-file confirmation (the form's "Confirm production file").
+- Read back: the layer order in the cart. On [ORD3B] and [ORD5] "Specify layer sequence" was set but not kept: on [ORD5] all four layers were read back right before saving, yet the cart showed the field empty and the re-opened form said "No", with "Yes" locked. Do not fight the form. JLCPCB then orders the layers by the file names, and each copper Gerber names its own layer (`TF.FileFunction,Copper,L2,Inr`), so no harm is expected; check the layer order at the production-file confirmation (the form's "Confirm production file").
 
 **Step 4. Finish, mask, silk, vias.**
 - Set: ENIG or lead-free HASL (`capabilities.md` section 5); mask and silk colour; via covering as the order form offers it for this layer count on the day (tented or plugged), never untented by accident; with plugged vias, the remark names the via size to plug (`capabilities.md` section 3).
@@ -64,7 +66,7 @@ Click options by their page element, never by screen coordinates. After each gro
 
 **Step 6. Read every tick box on the page.**
 - Read back: every checkbox and radio button, including those you did not touch.
-- Pitfall [ORD4, ORD3B]: the assembly terms box ("I agree to the Terms and Conditions of JLCPCB assembly Service" on [ORD3B]) was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
+- Pitfall [ORD4, ORD3B, ORD5]: the assembly terms box ("I agree to the Terms and Conditions of JLCPCB assembly Service" on [ORD3B]) was already ticked by default. The agent did not tick it. Neither tick nor untick such a box; tell the user it is pre-ticked, because accepting terms is the user's act.
 
 **Step 7. Assembly options.**
 - Set, as the checklist says: assembly on; the class ("Economic" on [ORD4]; Economic takes 2 to 30 boards at 0.8 to 1.2 mm and 2 to 50 at 1.6 mm (green HASL or ENIG, black HASL), while one FAQ still says "more than 30": read the form; Standard needs 70 x 70 mm and rails: `assembly.md` section 2); the side or sides; assembly quantity (smaller than the PCB quantity if only some boards are assembled); tooling holes "Added by JLCPCB", and the files carry none (`assembly.md` section 5; "Added by Customer" only for a panel that carries JLCPCB's own kind of hole at the user's wish, which is not proven); "Edge Rail/Fiducials" as the checklist says, the rail sides in the remark (`assembly.md` section 4; an Economic order of single boards showed no such field [ORD3]); with rails, the rail removal ("Depanel boards & edge rail before delivery": paid, one more build day, `assembly.md` section 4) only as the user chooses; "Confirm parts placement: Yes" (`assembly.md`).
@@ -78,13 +80,16 @@ Click options by their page element, never by screen coordinates. After each gro
 - Set: every line ticked; each line's LCSC number equal to the BOM's.
 - Pitfall [ORD4]: a warning "some lines have no part selected" came from one unticked connector row; the order could not go on until every line was ticked and matched.
 - Pitfall [ORD3B]: a part JLCPCB calls difficult (a connector: "The processing of this component is difficult. A special component fee of $0.0300 per piece will be charged.") came up unselected, with quantity 0. Select it by hand, then count the selected lines against the BOM again.
+- Read back: the quote page counts distinct part numbers, not BOM lines. Fewer items than lines was right, because some numbers stood on two lines [ORD5].
+- Read back: the label "Extended" on the BOM page also covers preferred parts, which paid no extended-part fee: more lines were labelled than charged [ORD5] (`parts-library.md` section 2).
 
 **Step 10. Read the exact reason of each warning.**
 - Read back: open every warning and copy its text into the order log.
 - Pitfall [ORD4]: after selecting all, the remaining warning was only a special-component fee of a few cents per piece on one connector, not a missing part. Do not treat a warning as a blocker, or as harmless, before reading it.
 
 **Step 11. The placement viewer.**
-- Check: overview first, then every polarised part zoomed against its silkscreen mark: every IC pin 1, diode band, LED, polarised capacitor, transistor, connector; DNP parts absent; hand-fit parts absent. Save a crop per part and look at it.
+- First read section 6: the viewer's arrow buttons MOVE the selected part, they do not pan the view.
+- Check: overview first, then every polarised part zoomed against its silkscreen mark: every IC pin 1, diode band, LED, polarised capacitor, transistor, connector; DNP parts absent; hand-fit parts absent. Save crops in which the mark of every polarised part can be read (neighbours may share one), and look at each. The undo arrow is still grey at the end (section 6).
 - Pitfall: rotations come from `parts-library.md` section 8; for production files brought with no board they are UNKNOWN until seen right here. A wrong part or rotation is not fixed in the viewer: it goes back to phase 12 (`phases/13-order.md` step 9). The viewer is the last look before money; at the later placement confirmation the engineer may still change things (`after-order.md`).
 - A preview-only upload (two-sided assembly, `phases/11-layout-reviews.md` step 14b) ends here: it is never saved to the cart (step 15) or paid.
 
@@ -96,23 +101,29 @@ Click options by their page element, never by screen coordinates. After each gro
 - Pitfalls: a remark must never contradict a form field; it is not a place for questions. On [ORD4] a remark with several points (hand-fit parts, rail sides, an intended overhang) led the engineer to ask whether to follow or ignore it, which cost an e-mail round. Fewer, plainer lines; anything the panel design can say for itself (the rails) goes into the panel instead, and the tooling holes are the form field's (`assembly.md` section 5).
 
 **Step 14. Customs description.**
-- Set: a generic description with its customs (HS) code, as the form offers [ORD4]. No product or board names.
+- Set: a generic description with its customs (HS) code, as the form offers [ORD4]. No product or board names. On [ORD5] it was a list with sub-lists, each entry with its HS code, and free text only under "Others".
 
 **Step 15. Save to cart and read the cart.**
-- Read back: layers, quantity, finish, assembly class, assembled quantity, rails or panel, price. Compare the price with the expected range in the checklist; ask before going on if it is outside.
+- Read back: layers, quantity, finish, assembly class, assembled quantity, rails or panel, price. Compare the price with the expected range in the checklist; ask before going on if it is outside. An empty layer-sequence field in the cart: step 3.
 
 **Step 16. Coupons.**
 - Read every coupon offered; they may not stack (seen once, 2026-11). Apply the one with the biggest saving and report which; this is no question for the user.
+- Collect it before the checkout, in the Coupon Center [ORD5]. An open "Details" note or the chat bubble can cover "Get Coupon": close it, click, and wait for the message "Coupon Received".
+- On [ORD5] no coupon field showed anywhere up to the "Submit Order" button. Name the collected coupon and its saving in the hand-over message, so that the user looks for it before paying.
 
-**Step 17. Shipping and tax terms.**
+**Step 17. Shipping and tax terms.** The checkout begins here.
+- **One place on the checkout page holds the button of all its three steps [ORD5]: it reads "Continue", "Continue", and then "Submit Order".** Read the label on a fresh look at the page before every click there. "Submit Order" is the user's (step 20).
 - Show the user the options as a table and suggest one: the cheapest that meets the user's date, with import taxes and duties prepaid when offered.
+- The price of a method appears only after it is selected, in the summary at the right [ORD5]: select each in turn to fill the table.
 
 | Terms seen | Who pays import tax | When | Seen on |
 |---|---|---|---|
-| IOSS (an example: EU delivery with the tax prepaid) | the buyer, inside the checkout total | before shipping | JLCPCB [ORD4], CNC [SIS] |
-| DDP | the seller collects it at checkout | before shipping | CNC quote [SIS] |
+| IOSS (an example: EU delivery with the import VAT prepaid) | the buyer, inside the checkout total; two EU charges stay for the door (below) | before shipping | JLCPCB [ORD4], CNC [SIS] |
+| DDP (all prepaid) | the seller collects it at checkout | before shipping | CNC quote [SIS], JLCPCB [ORD5] |
+| CPT | the buyer, billed by the carrier, which adds its own fee | on delivery | JLCPCB [ORD5] |
 | FCA | the buyer, billed by the courier | on delivery | cable checkout [SIS] |
 
+- EU delivery, as JLCPCB's checkout page said in 2026-12 [ORD5]: under IOSS two charges cannot be prepaid and are collected at delivery, the EU customs duty (from 2026-07-01, consignments under EUR 150) and a Union Handling Fee (from 2026-11-01, every consignment to a consumer). The methods it offered for an EU address were CPT and DDP; of the two only DDP leaves nothing to pay at the door. Under CPT the carrier's bill comes on top at delivery: say so in the table, so that a lower shipping price is not taken for the lower total.
 - Courier and price lists change per destination and weight: read them on the day.
 - Read the tax line on the checkout page and record what it says; the records of one order disagreed on whether the tax was inside the total.
 - Pitfall [SIS]: the shipping chosen at payment raised one order's total by about a quarter over the quote. Record the landed total after payment, not the cart total.
@@ -154,3 +165,30 @@ Click options by their page element, never by screen coordinates. After each gro
 - Click option groups by screen coordinates.
 - Order on a stock check from a previous day, or on files whose checksum differs from the checksum of the files that were checked.
 - Send a chat message or e-mail to the supplier without the user's go.
+
+## 6. Working the placement viewer
+
+Read this before the viewer opens; step 11 says what to check in it, this section says how to move about without moving a part. Seen live on [ORD5] in the order form, tab "Component Placements" ("JLCPCB PCBA Viewer"), worked with a browser extension; the scroll and wheel values below are from it. On another page (the placement confirmation after payment) the controls may differ: hover over an icon and read its tooltip before the first click. The "never" list holds there too.
+
+**Never: these change the placement**
+- **The four arrow buttons at the top right of the canvas MOVE the selected part.** Their tooltip reads "Move selected components up/down/left/right". They do not pan. Treat the keyboard's arrow keys the same way.
+- The rotate icons (the box with "90" degrees) turn the selected part. A wrong rotation is never corrected here (step 11).
+- Never drag in the canvas. On a part, a drag can move it; on empty board it only draws a selection box in 2D and turns the board in 3D. Nothing below needs a drag.
+
+**Proof that nothing moved:** the undo arrow, the second icon at the top left, is still grey. Look at it when the viewer opens and again before you leave, and save a crop both times. If it is not grey, a part was changed: do not go on to the quote. Undo until it is grey, look at that part again, and if any doubt is left upload the placement file again (step 8). After payment there is no second upload: on the placement confirmation page do not confirm, leave the page and tell the user. (The undo itself was not needed yet on a real order.)
+
+**Moving about**
+1. The tabs run PCB > Bill of Materials > Component Placements > Quote & Order. After NEXT the page stays scrolled at its foot: `window.scrollTo(0, 150)` brings the toolbar and the canvas into view, 250 to 450 the lower part of the canvas.
+2. Switch to 2D: it is clearer than 3D for every check, and it is also the way back when the board was turned.
+3. **To see a part, click its ROW in the parts list at the right.** The viewer centres on it, zooms in and paints it cyan. A row with several designators zooms out to show them all.
+4. For one small part of such a group: find it by its name on the silkscreen or in the assembly drawing, click it once in the canvas, then "zoom to selection" (the magnifier in a rectangle, grey until something is selected). The icon after it fits the whole board. The canvas has no page elements, so this one click goes by coordinates: take them from a fresh screenshot.
+5. The mouse wheel over the canvas zooms about the canvas centre, not about the cursor; a sideways wheel pans. No vertical pan was found: scroll the page, or click the row of a neighbour.
+6. The wheel over the parts list scrolls the list to its end, and then the page runs off to its footer: at most 3 ticks at a time. The list also jumps after a selection: take a new screenshot before the next row click.
+7. Crop with the browser tool's zoom on the canvas region. Neighbours show in the same crop, and one crop may serve them all when the pin-1 or polarity mark of each can be read in it: a dozen or so crops covered about 100 parts. Where another file says "strip", it means such a crop.
+8. **The bottom side:** not recorded (the board of [ORD5] had parts on the top only). Read the toolbar's tooltips to find how the side is changed, and propose the answer for this section.
+
+**What the marks mean**
+- JLCPCB's magenta dot is pin 1; a magenta "+" and "-" on a diode are anode and cathode. Compare them with the board's own white marks (the pin-1 triangle or dot; the closed or barred end of the silkscreen is the cathode).
+- Magenta circles or squares inside a connector or a module belong to its 3D model. They are not pin 1.
+- Bare grey pads: the part is not fitted.
+- Not recorded: how a polarised capacitor is marked. Compare the body's band or bevel with the board's "+".
