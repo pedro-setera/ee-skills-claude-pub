@@ -26,7 +26,8 @@ How it measures
     the chord error stays under 2 um), minus the stroke radius of draws and circles; 0 when they touch or cross.
     Clear-polarity items (copper removed) are left out of the measurement: the result can only be too strict.
 
-    The reader is also used by review_images.py to draw the layers (read_gerber, read_drill, find_files).
+    The reader is also used by review_images.py to draw the layers (read_gerber, read_drill, find_files). Drill
+    files may be Excellon or Gerber (JLCPCB's production file writes its holes as Gerber flashes).
 
 Usage
     python -I edge_check.py --project <hardware/board folder>         Gerbers from <project>/out/jlc/gerbers, and
@@ -570,20 +571,59 @@ def _single_quadrant_centre(x0, y0, x1, y1, i, j, cw):
 
 # ---- drill files -----------------------------------------------------------------------------------------------------
 class Drill:
-    """One Excellon drill file: holes [(x, y, diameter)], slots [(x0, y0, x1, y1, diameter)], in mm; plated is
-    True, False or None (unknown); notes as in Layer."""
+    """One drill file: holes [(x, y, diameter)], slots [(x0, y0, x1, y1, diameter)], in mm; plated is True, False
+    or None (unknown); fmt is "excellon" or "gerber" (a drill file written as Gerber); notes as in Layer."""
 
     def __init__(self, path):
         self.path, self.name = path, os.path.basename(path)
-        self.holes, self.slots, self.notes, self.plated = [], [], [], None
+        self.holes, self.slots, self.notes, self.fmt = [], [], [], "excellon"
+        self.plated: bool | None = None
 
     def note(self, text):
         if text not in self.notes:
             self.notes.append(text)
 
 
+def _plating_by_name(low: str):
+    if "npth" in low or "nonplated" in low or "non-plated" in low:
+        return False
+    if "pth" in low or "plated" in low:
+        return True
+    return None
+
+
+def drill_from_gerber(lay: Layer) -> Drill:
+    """A drill file written as Gerber instead of Excellon (JLCPCB's production file `drl`: flashes, inch, format
+    2.6; KiCad's drill export in Gerber format). Every round flash is a hole; every round stroke and every obround
+    flash is a slot. Plated from the file's attributes (FileFunction Plated / NonPlated) or its name, else unknown
+    (JLCPCB's file does not say it). A shape that is none of these is drawn approximately and noted."""
+    d = Drill(lay.path)
+    d.fmt = "gerber"
+    for n in lay.notes:
+        d.note(n)
+    ff = lay.attrs.get("FileFunction", "").strip()
+    d.plated = False if ff.startswith("NonPlated") else True if ff.startswith("Plated") else _plating_by_name(d.name.lower())
+    for it in lay.items:
+        if not it[-1]:
+            d.note("clear-polarity items in a Gerber drill file are left out")
+            continue
+        if it[0] == "circ":
+            d.holes.append((it[1], it[2], 2 * it[3]))
+        elif it[0] == "seg":
+            if math.hypot(it[3] - it[1], it[4] - it[2]) < 1e-6:
+                d.holes.append((it[1], it[2], 2 * it[5]))
+            else:
+                d.slots.append((it[1], it[2], it[3], it[4], 2 * it[5]))
+        else:
+            xs, ys = [p[0] for p in it[1]], [p[1] for p in it[1]]
+            d.holes.append(((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, max(max(xs) - min(xs), max(ys) - min(ys))))
+            d.note("a drill shape that is neither round nor obround is drawn as a round hole of its largest size")
+    return d
+
+
 def read_drill(path: str) -> Drill:
-    """Read an Excellon drill file (as KiCad, EasyEDA, Altium and Eagle write them). GerberError when unreadable."""
+    """Read a drill file: Excellon (as KiCad, EasyEDA, Altium and Eagle write them), or Gerber (see
+    drill_from_gerber). GerberError when unreadable."""
     d = Drill(path)
     try:
         with open(path, encoding="utf-8", errors="replace") as f:
@@ -591,12 +631,10 @@ def read_drill(path: str) -> Drill:
     except OSError as e:
         raise GerberError(f"{path}: {e}") from None
     if not any(ln.startswith("M48") for ln in lines[:20]) and not any(re.match(r"T\d+C", ln) for ln in lines):
-        raise GerberError(f"{d.name}: not an Excellon drill file")
-    low = d.name.lower()
-    if "npth" in low or "nonplated" in low or "non-plated" in low:
-        d.plated = False
-    elif "pth" in low or "plated" in low:
-        d.plated = True
+        if any("%FS" in ln or "%MO" in ln for ln in lines[:60]):
+            return drill_from_gerber(read_gerber(path))
+        raise GerberError(f"{d.name}: neither an Excellon nor a Gerber drill file")
+    d.plated = _plating_by_name(d.name.lower())
     k, lz, fmt, explicit_fmt, zero_stated = 1.0, False, None, False, False
     tools, cur = {}, None
     x = y = 0.0
@@ -780,10 +818,16 @@ def find_files(folder: str) -> dict:
             try:
                 lay = read_gerber(path)
                 kind, side = classify(path, lay.attrs)
-                out["gerbers"].append((path, kind, side, lay, ""))
+                if kind == "drill":                     # a drill file written as Gerber (JLCPCB's `drl`)
+                    out["drills"].append((path, drill_from_gerber(lay), ""))
+                else:
+                    out["gerbers"].append((path, kind, side, lay, ""))
             except kicad_io.KicadIOError as e:
                 kind, side = classify(path)
-                out["gerbers"].append((path, kind, side, None, str(e)))
+                if kind == "drill":
+                    out["drills"].append((path, None, str(e)))
+                else:
+                    out["gerbers"].append((path, kind, side, None, str(e)))
             continue
         out["skipped"].append(os.path.basename(path))
     return out

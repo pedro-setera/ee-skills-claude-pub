@@ -32,7 +32,9 @@ What it makes (in <out>/review/)
                                              group text naming it)
     From production files alone (--gerbers <folder>, no board): every Gerber layer and the drill files drawn to
     PNG (copper, mask, silkscreen and outline in different colours), one image per layer, one stacked view per
-    side, and the same grid of zoom tiles. What cannot be drawn exactly is said in index.md, never drawn wrong.
+    side, and the same grid of zoom tiles. Drill files may be Excellon or Gerber (JLCPCB's production file
+    writes its holes as Gerber flashes in a file named `drl`; give it the ending .drl, or any name the
+    reader takes for a drill file). What cannot be drawn exactly is said in index.md, never drawn wrong.
     (No designators, no renders and no edge bands in this mode: there is no board to take them from.)
 
 Why it exists (the real failures, told without names)
@@ -394,7 +396,8 @@ def load_layers(folder, kicad_names=None) -> Layers:
         for n in drill.notes:
             L.notes.append(f"`{name}`: {n}")
         plated = {True: "plated", False: "not plated", None: "plating unknown"}[drill.plated]
-        L.files.append((name, f"drill ({plated}): {len(drill.holes)} holes, {len(drill.slots)} slots"))
+        fmt = ", written as Gerber" if drill.fmt == "gerber" else ""
+        L.files.append((name, f"drill ({plated}{fmt}): {len(drill.holes)} holes, {len(drill.slots)} slots"))
     return L
 
 

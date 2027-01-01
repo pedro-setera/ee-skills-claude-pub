@@ -707,6 +707,11 @@ Ranked by what each cost, or would have cost had nobody caught it. The full entr
 - Cost: a whole batch at stake within three days, and a user watching a silent screen during the long check.
 - Check: Look for this mail daily after payment. Review the viewer (overview, then every strip top and bottom, then 3D) for part, position, pin 1 and polarity, DNP parts really unplaced and each assembler change; save the crops and report progress as "strips done of total".
 
+### "Do not confirm automatically" did not stop the clock
+- Happened: The order form offered "Do not confirm automatically" under both confirmation options, and the order page said the order could not enter production unconfirmed. The confirmation pages of the same order then gave 48 hours (production file) and 72 hours (placement), each "or your order will be produced directly".
+- Cost: none, both were checked and confirmed in time; an agent that trusted the option could have let the clock run out on an unchecked board.
+- Check: Count on both clocks on every order, tell the user the hours at the hand-over, and check each file the day its e-mail comes (`references/jlcpcb/after-order.md` sections 6 and 12).
+
 ### Confirm clicked without defined conditions
 - Happened: The user authorised the agent to click Confirm, and the agent narrowed it to "only if every part, pin 1 and polarity are right, the DNP part is not placed, nothing is missing or extra and any assembler change is harmless", with a proof screenshot afterwards.
 - Cost: none; without conditions, a confirmation of a wrong placement.

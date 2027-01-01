@@ -22,7 +22,8 @@ You are watching one order on behalf of the user. Read only. Change nothing on t
      add a line to "Status changes", and send ONE push notification:
      "<board name>: order <last 4 characters> is now <new status>". Then check that the push was delivered where the tool allows it.
    - If the page shows a question from the supplier, a deadline, or a request to confirm the placement or the production file:
-     put it in "Supplier questions" and send ONE push marked "needs you". Do not answer.
+     put it in "Supplier questions" and send ONE push marked "needs you", with the deadline the page shows (else 48 h
+     for the production file, 72 h for the placement). Do not answer.
 5. Never click confirm, pay, accept, replace or cancel. Never send any message or e-mail from this task:
    messages go out in a session, after the user's go (phase 14). Never change an order.
 6. End with one line: what changed, or "no change".
@@ -40,7 +41,7 @@ You are watching the user's mailbox for supplier mail about open orders. Read on
    Never send, reply, forward or delete. A mail that asks to confirm the placement or the production file gets no draft:
    it is answered by a check in a session (phase 14).
 4. If a mail has a deadline within 72 hours, or asks to confirm the placement or the production file, send ONE push marked
-   "needs you" with the deadline, or with "production may be waiting".
+   "needs you" with the deadline; when the mail names none, with "48 h (production file) or 72 h (placement) from the mail".
 5. If the mailbox is not connected or asks to sign in: say so once and stop.
 6. End with one line: new supplier mails and drafts prepared, or "no new mail".
 ```

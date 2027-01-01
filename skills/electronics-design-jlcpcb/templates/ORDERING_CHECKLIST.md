@@ -25,7 +25,7 @@ Every box has a slot: `[ ] <item> | seen: <value as shown on the site> | proof: 
 - [ ] No order-number text on the silkscreen; "Mark on PCB": no mark, or a 2D barcode if the user wants one | seen: <> | proof: <>
 - [ ] Edge Rail/Fiducials: <Added by JLCPCB | Added by Customer | not shown (Economic, single boards)>; rail sides in the assembly remark | seen: <> | proof: <>
 - [ ] Remarks: PCB remark <= 200 characters; assembly remark in its own field; counted | seen: <> | proof: <>
-- [ ] Plugged vias: the via size to plug named in the remark (none closer than 0.35 mm to a pad opening) | seen: <> | proof: <>
+- [ ] Plugged vias: the via size to plug named in the remark, in words of plugging only, never "tent" (for example "Via covering: plug the 0.30 mm via holes."); none closer than 0.35 mm to a pad opening | seen: <> | proof: <>
 - [ ] No default box left ticked that we did not choose (read every one); a terms or consent box that arrived ticked is not touched, and the user was told | seen: <> | proof: <>
 
 ## 2. Assembly options
@@ -63,5 +63,5 @@ Open the supplier's preview. Zoom each part, save a crop in which its mark can b
 
 ## 5. After payment (agent, in the same session)
 - [ ] Status verified on the order page; order reference and landed total written to ORDER_LOG and PROJECT_STATE
-- [ ] User told which e-mails will need an answer: <production file (production waits for it); placement confirmation; or none>
+- [ ] User told which e-mails will need an answer: <production file (48 h); placement confirmation (72 h); or none>
 - [ ] Watch offered; started on the user's yes, or declined (see WATCH_PROMPT)
